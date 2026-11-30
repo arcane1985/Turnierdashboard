@@ -534,6 +534,22 @@ tbody tr:hover{
         #f87171;
 }
 
+/* ==================================== */
+/* MOBILE RANKING TABELLEN */
+/* ==================================== */
+
+.mobile-hide{
+    display:table-cell;
+}
+
+@media (max-width:700px) and (orientation:portrait){
+
+    .mobile-hide{
+        display:none;
+    }
+
+}
+
 /* -------------------------------- */
 /* MOBILE */
 /* -------------------------------- */
@@ -928,28 +944,142 @@ EAFC Einzel- und Doppelturniere
     id="teams"
     class="tab-content"
 >
-
     <div class="filter-bar">
 
         <select id="teamSelect">
-
             <option value="">
-
                 Kein Team ausgewählt
+            </option>
+        </select>
 
+        <select
+            id="teamSectionSelect"
+            style="display:none;"
+        >
+            <option value="home">
+                Teamübersicht
             </option>
 
+            <option value="stats">
+                Zahlen, Daten & Fakten
+            </option>
+
+            <option value="form">
+                Formkurve
+            </option>
+
+            <option value="streaks">
+                Serien
+            </option>
+
+            <option value="records">
+                Rekordspiele
+            </option>
+
+            <option value="favorites">
+                Lieblingsgegner
+            </option>
+
+            <option value="fears">
+                Angstgegner
+            </option>
+
+            <option value="history">
+                Spielhistorie
+            </option>
         </select>
 
     </div>
 
     <div
-        id="teamKPIs"
-        class="kpi-grid"
+        id="teamHome"
+        style="display:none;"
+    >
+        <div class="panel">
+
+            <div class="overview-heading">
+                👥 Teamübersicht
+            </div>
+
+            <div
+                id="teamHomeName"
+                style="
+                    font-size:24px;
+                    font-weight:700;
+                    margin-bottom:16px;
+                "
+            ></div>
+
+            <div class="grid-2">
+
+                <div class="kpi-card">
+                    <div class="kpi-value">
+                        –
+                    </div>
+
+                    <div class="kpi-title">
+                        Gespielte Turniere
+                    </div>
+                </div>
+
+                <div class="kpi-card">
+                    <div class="kpi-value">
+                        –
+                    </div>
+
+                    <div class="kpi-title">
+                        Gewonnene Titel
+                    </div>
+                </div>
+
+            </div>
+
+            <div
+                style="
+                    margin-top:14px;
+                    color:var(--muted);
+                    text-align:center;
+                "
+            >
+                Turnierteilnahmen und Titel werden später ergänzt.
+            </div>
+
+        </div>
+    </div>
+
+    <div
+        id="teamStatsContent"
+        style="display:none;"
     ></div>
 
     <div
-        id="teamContent"
+        id="teamFormContent"
+        style="display:none;"
+    ></div>
+
+    <div
+        id="teamStreakContent"
+        style="display:none;"
+    ></div>
+
+    <div
+        id="teamRecordContent"
+        style="display:none;"
+    ></div>
+
+    <div
+        id="teamFavoriteContent"
+        style="display:none;"
+    ></div>
+
+    <div
+        id="teamFearContent"
+        style="display:none;"
+    ></div>
+
+    <div
+        id="teamHistoryContent"
+        style="display:none;"
     ></div>
 
 </section>
@@ -1094,12 +1224,21 @@ EAFC Einzel- und Doppelturniere
     id="records"
     class="tab-content"
 >
+    <div class="filter-bar">
+        <select id="recordSectionSelect">
+            <option value="kpis">🎯 Rekord-KPIs</option>
+            <option value="singleVictories">🏆 Höchste Siege</option>
+            <option value="doubleVictories">👥 Höchste Siege Doppel</option>
+            <option value="singleGoals">⚽ Torreichste Spiele</option>
+            <option value="doubleGoals">👥 Torreichste Spiele Doppel</option>
+        </select>
+    </div>
 
-    <div
-        id="recordsContent"
-        class="record-grid"
-    ></div>
-
+    <div id="recordKPIsSection"></div>
+    <div id="recordSingleVictoriesSection" style="display:none;"></div>
+    <div id="recordDoubleVictoriesSection" style="display:none;"></div>
+    <div id="recordSingleGoalsSection" style="display:none;"></div>
+    <div id="recordDoubleGoalsSection" style="display:none;"></div>
 </section>
 
 <!-- ===================================== -->
@@ -1450,6 +1589,13 @@ initialize = function(){
     fillPlayerDropdowns();
     fillTeamDropdown();
     fillTournamentDropdown();
+    if(
+    	document.getElementById("h2hMode").value
+    	=== "double"
+	){
+    fillH2HTeamDropdowns();
+	}
+
     renderOverview();
     renderCurrentWorldRanking();
     renderRankingTable();
@@ -1458,6 +1604,14 @@ initialize = function(){
 };
 
 loadData();
+
+document.addEventListener("change", function(event){
+
+    if(event.target.id === "recordSectionSelect"){
+        showRecordSection(event.target.value);
+    }
+
+});
 
 document
 .getElementById("h2hMode")
@@ -2190,6 +2344,174 @@ function buildTopVictoriesTable(
 
             </div>
 
+        </div>
+    `;
+}
+
+function buildTopGoalsTable(
+    matches,
+    type
+){
+    if(
+        !matches ||
+        matches.length === 0
+    ){
+        return `
+            <div class="panel">
+                Keine Daten vorhanden.
+            </div>
+        `;
+    }
+
+    const topMatches =
+        matches
+        .map(item => {
+            const match =
+                item.data || item;
+
+            return {
+                ...match,
+                totalGoals:
+                    Number(
+                        item.value ??
+                        match.totalGoals ??
+                        (
+                            Number(match.goalsFor || 0) +
+                            Number(match.goalsAgainst || 0)
+                        )
+                    )
+            };
+        })
+        .sort(
+            (a, b) =>
+                b.totalGoals - a.totalGoals
+        )
+        .filter((match, index, list) =>
+            index === list.findIndex(
+                other =>
+                    other.id === match.id
+            )
+        )
+        .slice(0, 5);
+
+    return `
+        <div class="panel">
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>
+                                ${
+                                    type === "double"
+                                        ? "Team"
+                                        : "Spieler"
+                                }
+                            </th>
+                            <th>Gegner</th>
+                            <th>Ergebnis</th>
+                            <th>Tore</th>
+                            <th>Jahr</th>
+                            <th class="mobile-hide">
+                                Turnier
+                            </th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        ${topMatches.map(
+                            (match, index) => `
+                                <tr>
+                                    <td>
+                                        <strong>
+                                            ${index + 1}
+                                        </strong>
+                                    </td>
+
+                                    <td>
+                                        <strong>
+                                            ${
+                                                type === "double"
+                                                    ? match.team
+                                                    : match.player
+                                            }
+                                        </strong>
+
+                                        ${
+                                            type === "double" &&
+                                            (match.players || []).length
+                                                ? `
+                                                    <br>
+                                                    <span style="
+                                                        color:var(--muted);
+                                                        font-size:10px;
+                                                    ">
+                                                        ${(match.players || [])
+                                                            .join(" / ")}
+                                                    </span>
+                                                `
+                                                : ""
+                                        }
+                                    </td>
+
+                                    <td>
+                                        ${
+                                            type === "double"
+                                                ? match.opponentTeam
+                                                : match.opponent
+                                        }
+
+                                        ${
+                                            type === "double" &&
+                                            (match.opponentPlayers || []).length
+                                                ? `
+                                                    <br>
+                                                    <span style="
+                                                        color:var(--muted);
+                                                        font-size:10px;
+                                                    ">
+                                                        ${(match.opponentPlayers || [])
+                                                            .join(" / ")}
+                                                    </span>
+                                                `
+                                                : ""
+                                        }
+                                    </td>
+
+                                    <td>
+                                        <strong>
+                                            ${match.goalsFor}
+                                            :
+                                            ${match.goalsAgainst}
+                                        </strong>
+                                    </td>
+
+                                    <td>
+                                        <span class="badge">
+                                            ${match.totalGoals}
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        ${match.year || "-"}
+                                    </td>
+
+                                    <td class="mobile-hide">
+                                        ${match.tournament || "-"}
+                                        <br>
+                                        <span style="
+                                            color:var(--muted);
+                                            font-size:10px;
+                                        ">
+                                            ${match.round || "-"}
+                                        </span>
+                                    </td>
+                                </tr>
+                            `
+                        ).join("")}
+                    </tbody>
+                </table>
+            </div>
         </div>
     `;
 }
@@ -4803,17 +5125,120 @@ document
     });
 
 function renderTeam(teamName){
+    
+    document
+    .getElementById(
+        "teamSectionSelect"
+    )
+    .addEventListener(
+        "change",
+        event => {
+            showTeamSection(
+                event.target.value
+            );
+        }
+    );
 
-    const kpiContainer =
-        document.getElementById("teamKPIs");
+function showTeamSection(section){
 
-    const contentContainer =
-        document.getElementById("teamContent");
+    const teamHome =
+        document.getElementById(
+            "teamHome"
+        );
+
+    const sections = [
+        "teamStatsContent",
+        "teamFormContent",
+        "teamStreakContent",
+        "teamRecordContent",
+        "teamFavoriteContent",
+        "teamFearContent",
+        "teamHistoryContent"
+    ];
+
+    teamHome.style.display =
+        "none";
+
+    sections.forEach(id => {
+        document.getElementById(id)
+            .style.display = "none";
+    });
+
+    if(section === "home"){
+        teamHome.style.display =
+            "block";
+        return;
+    }
+
+    const mapping = {
+        stats: "teamStatsContent",
+        form: "teamFormContent",
+        streaks: "teamStreakContent",
+        records: "teamRecordContent",
+        favorites: "teamFavoriteContent",
+        fears: "teamFearContent",
+        history: "teamHistoryContent"
+    };
+
+    const target =
+        document.getElementById(
+            mapping[section]
+        );
+
+    if(target){
+        target.style.display =
+            "block";
+    }
+}
+
+    const teamSectionSelect =
+        document.getElementById(
+            "teamSectionSelect"
+        );
+
+    const teamHome =
+        document.getElementById(
+            "teamHome"
+        );
+
+    const teamHomeName =
+        document.getElementById(
+            "teamHomeName"
+        );
+
+    const teamContainers = [
+        "teamStatsContent",
+        "teamFormContent",
+        "teamStreakContent",
+        "teamRecordContent",
+        "teamFavoriteContent",
+        "teamFearContent",
+        "teamHistoryContent"
+    ];
 
     if(!teamName){
+        teamSectionSelect.style.display =
+            "none";
 
-        kpiContainer.innerHTML = "";
-        contentContainer.innerHTML = "";
+        teamSectionSelect.value =
+            "home";
+
+        teamHome.style.display =
+            "none";
+
+        teamHomeName.textContent =
+            "";
+
+        teamContainers.forEach(id => {
+            const container =
+                document.getElementById(id);
+
+            container.innerHTML =
+                "";
+
+            container.style.display =
+                "none";
+        });
 
         if(teamChart){
             teamChart.destroy();
@@ -4827,143 +5252,101 @@ function renderTeam(teamName){
         DATA.double.teams[teamName];
 
     if(!team){
+        teamSectionSelect.style.display =
+            "none";
 
-        contentContainer.innerHTML =
-            '<div class="panel">Keine Teamdaten gefunden.</div>';
+        teamHome.style.display =
+            "block";
+
+        teamHomeName.textContent =
+            "Keine Teamdaten gefunden";
 
         return;
     }
 
-    const stats =
-        team.stats;
+    teamSectionSelect.style.display =
+        "block";
 
-    kpiContainer.innerHTML =
-        createKPI(
-            "Spiele",
-            formatNumber(stats.matches)
-        )
-        +
-        createKPI(
-            "Siege",
-            formatNumber(stats.wins)
-        )
-        +
-        createKPI(
-            "Unentschieden",
-            formatNumber(stats.draws)
-        )
-        +
-        createKPI(
-            "Niederlagen",
-            formatNumber(stats.losses)
-        )
-        +
-        createKPI(
-            "Punkte",
-            formatNumber(stats.points)
-        )
-        +
-        createKPI(
-            "Tore",
-            formatNumber(stats.goals)
-        )
-        +
-        createKPI(
-            "Gegentore",
-            formatNumber(stats.against)
-        )
-        +
-        createKPI(
-            "Tordifferenz",
-            formatNumber(stats.goalDifference)
-        )
-        +
-        createKPI(
-            "Siegquote",
-            percent(stats.winRate)
-        );
+    teamSectionSelect.value =
+        "home";
+
+    teamHomeName.textContent =
+        teamName;
 
     renderTeamSummary(teamName);
+
+    showTeamSection(
+        "home"
+    );
+
+    teamHome.style.display =
+        "block";
+
+    teamContainers.forEach(id => {
+        const container =
+            document.getElementById(id);
+
+        container.style.display =
+            "none";
+    });
 }
 
 function renderTeamForm(teamName){
 
     const teamMatches =
         (DATA.double.matches || [])
-
         .filter(
             match =>
-                match.team === teamName
-                ||
+                match.team === teamName ||
                 match.opponentTeam === teamName
         )
+        .map(match => {
 
-        .map(
-            match => {
+            const teamIsFirst =
+                match.team === teamName;
 
-                const teamIsFirst =
-                    match.team === teamName;
-
-                const goalsFor =
-                    Number(
-                        teamIsFirst
+            const goalsFor =
+                Number(
+                    teamIsFirst
                         ? match.goalsFor
                         : match.goalsAgainst
-                    );
+                );
 
-                const goalsAgainst =
-                    Number(
-                        teamIsFirst
+            const goalsAgainst =
+                Number(
+                    teamIsFirst
                         ? match.goalsAgainst
                         : match.goalsFor
-                    );
+                );
 
-                let result = "D";
+            let result = "D";
 
-                if(goalsFor > goalsAgainst){
-                    result = "W";
-                }
-                else if(goalsFor < goalsAgainst){
-                    result = "L";
-                }
-
-                return {
-                    year:
-                        Number(match.year || 0),
-
-                    tournament:
-                        match.tournament || "-",
-
-                    round:
-                        match.round || "-",
-
-                    opponent:
-                        teamIsFirst
-                        ? match.opponentTeam
-                        : match.team,
-
-                    goalsFor,
-
-                    goalsAgainst,
-
-                    result
-                };
+            if(goalsFor > goalsAgainst){
+                result = "W";
+            }else if(goalsFor < goalsAgainst){
+                result = "L";
             }
-        )
 
+            return {
+                year: Number(match.year || 0),
+                tournament: match.tournament || "-",
+                opponent: teamIsFirst
+                    ? match.opponentTeam
+                    : match.team,
+                goalsFor,
+                goalsAgainst,
+                result
+            };
+        })
         .slice(-5);
 
     if(teamMatches.length === 0){
-
         return `
             <div class="panel">
-
                 <div class="panel-title">
-                    Aktuelle Formkurve
+                    Formkurve
                 </div>
-
                 Keine Doppelspiele vorhanden.
-
             </div>
         `;
     }
@@ -4981,150 +5364,109 @@ function renderTeamForm(teamName){
                 }
 
                 return sum;
+
             },
             0
         );
 
-    const cards =
-        teamMatches.map(
-            match => {
+    const formSequence =
+        teamMatches
+        .map(match => {
 
-                const color =
-                    match.result === "W"
-                    ? "#22c55e"
-                    :
-                    match.result === "D"
-                    ? "#f59e0b"
-                    :
-                    "#ef4444";
-
-                const label =
-                    match.result === "W"
-                    ? "S"
-                    :
-                    match.result === "D"
-                    ? "U"
-                    :
-                    "N";
-
-                return `
-                    <div style="
-                        min-width:150px;
-                        flex:1 1 150px;
-                        background:var(--card2);
-                        border:1px solid var(--border);
-                        border-radius:10px;
-                        padding:10px;
-                    ">
-
-                        <div style="
-                            display:flex;
-                            align-items:center;
-                            gap:9px;
-                            margin-bottom:8px;
-                        ">
-
-                            <div
-                                title="${match.opponent}: ${match.goalsFor}:${match.goalsAgainst}"
-                                style="
-                                    width:34px;
-                                    height:34px;
-                                    flex:0 0 34px;
-                                    border-radius:50%;
-                                    background:${color};
-                                    display:flex;
-                                    align-items:center;
-                                    justify-content:center;
-                                    font-weight:700;
-                                    font-size:14px;
-                                    color:white;
-                                "
-                            >
-                                ${label}
-                            </div>
-
-                            <div style="min-width:0">
-
-                                <strong style="
-                                    display:block;
-                                    overflow:hidden;
-                                    text-overflow:ellipsis;
-                                    white-space:nowrap;
-                                ">
-                                    ${match.opponent}
-                                </strong>
-
-                                <span style="
-                                    color:var(--muted);
-                                    font-size:10px;
-                                ">
-                                    ${match.year}
-                                </span>
-
-                            </div>
-
-                        </div>
-
-                        <div style="
-                            font-size:18px;
-                            font-weight:700;
-                            margin-bottom:5px;
-                        ">
-                            ${match.goalsFor}:${match.goalsAgainst}
-                        </div>
-
-                        <div style="
-                            color:var(--muted);
-                            font-size:10px;
-                            overflow:hidden;
-                            text-overflow:ellipsis;
-                            white-space:nowrap;
-                        ">
-                            ${match.tournament}
-                        </div>
-
-                    </div>
-                `;
+            if(match.result === "W"){
+                return "🟢 S";
             }
-        )
-        .join("");
+
+            if(match.result === "D"){
+                return "🟡 U";
+            }
+
+            return "🔴 N";
+
+        })
+        .join(" ");
 
     return `
         <div class="panel">
 
-            <div style="
-                display:flex;
-                align-items:center;
-                justify-content:space-between;
-                gap:12px;
-                flex-wrap:wrap;
-                margin-bottom:12px;
-            ">
-
-                <div
-                    class="panel-title"
-                    style="margin-bottom:0;"
-                >
-                    Aktuelle Formkurve
-                </div>
-
-                <span class="badge">
-                    ${formPoints} von 15 Punkten
-                </span>
-
+            <div class="overview-heading">
+                📈 Aktuelle Formkurve
             </div>
 
             <div style="
-                display:flex;
-                flex-wrap:wrap;
-                gap:10px;
+                text-align:center;
+                font-size:20px;
+                font-weight:700;
+                margin-bottom:16px;
             ">
-                ${cards}
+                ${formSequence}
+            </div>
+
+            <div style="
+                text-align:center;
+                margin-bottom:20px;
+            ">
+                <span class="badge">
+                    ${formPoints} von 15 Punkten
+                </span>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Gegner</th>
+                            <th>Ergebnis</th>
+                            <th>Status</th>
+                            <th>Turnier</th>
+                            <th>Jahr</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        ${teamMatches.map((match,index)=>`
+
+                        <tr>
+                            <td>${index + 1}</td>
+
+                            <td>
+                                <strong>${match.opponent}</strong>
+                            </td>
+
+                            <td>
+                                ${match.goalsFor}:${match.goalsAgainst}
+                            </td>
+
+                            <td>
+                                ${
+                                    match.result === "W"
+                                    ? '<span style="color:#22c55e;font-weight:700;">🟢 Sieg</span>'
+                                    : match.result === "D"
+                                    ? '<span style="color:#f59e0b;font-weight:700;">🟡 Remis</span>'
+                                    : '<span style="color:#ef4444;font-weight:700;">🔴 Niederlage</span>'
+                                }
+                            </td>
+
+                            <td>${match.tournament}</td>
+
+                            <td>${match.year}</td>
+
+                        </tr>
+
+                        `).join("")}
+
+                    </tbody>
+
+                </table>
             </div>
 
         </div>
     `;
 }
+
 
 function getTeamStreakMatches(teamName){
 
@@ -5242,6 +5584,153 @@ function getTeamStreakMatches(teamName){
         longestLossMatches
     };
 }
+
+function renderTeamStreaks(teamName){
+
+    const team =
+        DATA.double.teams[teamName];
+
+    if(!team){
+        return `
+            <div class="panel">
+                Keine Teamdaten vorhanden.
+            </div>
+        `;
+    }
+
+    const stats =
+        team.stats || {};
+
+    const streakMatches =
+        getTeamStreakMatches(teamName);
+
+    const pointsPerGame =
+        Number(
+            stats.pointsPerGame ??
+            (
+                stats.matches
+                    ? stats.points / stats.matches
+                    : 0
+            )
+        );
+
+    return `
+        <div>
+            ${buildStreakPanel(
+                "🔥 Längste Siegesserie",
+                streakMatches.longestWinMatches,
+                "win"
+            )}
+
+            ${buildStreakPanel(
+                "💀 Längste Niederlagenserie",
+                streakMatches.longestLossMatches,
+                "loss"
+            )}
+
+            <div class="panel">
+                <div class="panel-title">
+                    Leistungswert
+                </div>
+
+                <p>
+                    Punkte pro Spiel:
+                    <strong>
+                        ${pointsPerGame.toFixed(2)}
+                    </strong>
+                </p>
+            </div>
+        </div>
+    `;
+}
+
+function renderTeamRecords(teamName){
+
+    const team =
+        DATA.double.teams[teamName];
+
+    if(!team){
+        return `
+            <div class="panel">
+                Keine Teamdaten vorhanden.
+            </div>
+        `;
+    }
+
+    const records =
+        team.topMatches || {};
+
+    const normalizeRecordMatch =
+        match => {
+
+            if(!match){
+                return null;
+            }
+
+            return {
+                ...match,
+
+                opponent:
+                    match.opponentTeam || "-",
+
+                goalsFor:
+                    Number(match.goalsFor || 0),
+
+                goalsAgainst:
+                    Number(match.goalsAgainst || 0),
+
+                tournament:
+                    match.tournament || "-",
+
+                round:
+                    match.round || "-",
+
+                year:
+                    match.year || "-"
+            };
+        };
+
+    const highestVictory =
+        normalizeRecordMatch(
+            records.highestVictories?.[0]
+        );
+
+    const highestDefeat =
+        normalizeRecordMatch(
+            records.highestDefeats?.[0]
+        );
+
+    const mostGoals =
+        normalizeRecordMatch(
+            records.mostGoals?.[0]
+        );
+
+    return `
+        <div class="grid-3">
+
+            ${buildRecordMatchCard(
+                "Höchster Sieg",
+                "🏆",
+                highestVictory
+            )}
+
+            ${buildRecordMatchCard(
+                "Höchste Niederlage",
+                "💥",
+                highestDefeat
+            )}
+
+            ${buildRecordMatchCard(
+                "Torreichstes Spiel",
+                "⚽",
+                mostGoals
+            )}
+
+        </div>
+    `;
+}
+
+
 
 function getLastTeamMatch(teamName, opponentTeam){
     const matches = (DATA.double.matches || [])
@@ -5543,203 +6032,54 @@ function renderTeamSummary(teamName){
             "fear"
         );
 
-    document.getElementById(
-        "teamContent"
-    ).innerHTML = `
-
-        ${renderTeamForm(teamName)}
-
-        <div class="grid-2">
-
-            <div>
-
-                ${buildStreakPanel(
-                    "🔥 Längste Siegesserie",
-                    streakMatches.longestWinMatches,
-                    "win"
-                )}
-
-                ${buildStreakPanel(
-                    "💀 Längste Niederlagenserie",
-                    streakMatches.longestLossMatches,
-                    "loss"
-                )}
-
-                <div class="panel">
-                    <div class="panel-title">
-                        Leistungswert
-                    </div>
-
-                    <p>
-                        Punkte pro Spiel:
-                        <strong>
-                            ${
-                                stats.matches
-                                ? (
-                                    stats.points /
-                                    stats.matches
-                                ).toFixed(2)
-                                : "0.00"
-                            }
-                        </strong>
-                    </p>
-
-                    <p style="margin-top:8px;">
-                        Siegquote:
-                        <strong>
-                            ${percent(stats.winRate)}
-                        </strong>
-                    </p>
-
-                </div>
-
-            </div>
-
-            <div class="panel">
-
-                <div class="panel-title">
-                    Rekordspiele
-                </div>
-
-                <div class="table-wrapper">
-
-                    <table>
-
-                        <thead>
-                            <tr>
-                                <th>Typ</th>
-                                <th>Gegner</th>
-                                <th>Ergebnis</th>
-                                <th>Turnier</th>
-                                <th>Jahr</th>
-                            </tr>
-                        </thead>
-
-                        <tbody>
-
-                            <tr>
-                                <td>🏆 Höchster Sieg</td>
-                                <td>
-                                    ${records.highestVictories?.[0]?.opponentTeam ?? "-"}
-                                </td>
-                                <td>
-                                    ${records.highestVictories?.[0]?.goalsFor ?? "-"}
-                                    :
-                                    ${records.highestVictories?.[0]?.goalsAgainst ?? "-"}
-                                </td>
-                                <td>
-                                    ${records.highestVictories?.[0]?.tournament ?? "-"}
-                                </td>
-                                <td>
-                                    ${records.highestVictories?.[0]?.year ?? "-"}
-                                </td>
-                            </tr>
-
-                            <tr>
-                                <td>💀 Höchste Niederlage</td>
-                                <td>
-                                    ${records.highestDefeats?.[0]?.opponentTeam ?? "-"}
-                                </td>
-                                <td>
-                                    ${records.highestDefeats?.[0]?.goalsFor ?? "-"}
-                                    :
-                                    ${records.highestDefeats?.[0]?.goalsAgainst ?? "-"}
-                                </td>
-                                <td>
-                                    ${records.highestDefeats?.[0]?.tournament ?? "-"}
-                                </td>
-                                <td>
-                                    ${records.highestDefeats?.[0]?.year ?? "-"}
-                                </td>
-                            </tr>
-
-                            <tr>
-                                <td>⚽ Torreichstes Spiel</td>
-                                <td>
-                                    ${records.mostGoals?.[0]?.opponentTeam ?? "-"}
-                                </td>
-                                <td>
-                                    ${records.mostGoals?.[0]?.goalsFor ?? "-"}
-                                    :
-                                    ${records.mostGoals?.[0]?.goalsAgainst ?? "-"}
-                                </td>
-                                <td>
-                                    ${records.mostGoals?.[0]?.tournament ?? "-"}
-                                </td>
-                                <td>
-                                    ${records.mostGoals?.[0]?.year ?? "-"}
-                                </td>
-                            </tr>
-
-                        </tbody>
-
-                    </table>
-
-                </div>
-
-            </div>
-
+    document.getElementById("teamStatsContent").innerHTML = `
+    <div class="overview-stats-box">
+        <div class="overview-heading">
+            📊 Zahlen, Daten & Fakten
         </div>
 
-        <div class="grid-2">
+        ${createKPI(
+            "Siegquote",
+            percent(stats.winRate)
+        )}
 
-            ${buildTopRivalsPanel(
-                "Top 3 Lieblingsgegner",
-                favoriteRivals,
-                "favorite"
-            )}
+        ${createCompactStatsRow(stats)}
+    </div>
+`;
 
-            ${buildTopRivalsPanel(
-                "Top 3 Angstgegner",
-                fearRivals,
-                "fear"
-            )}
+document.getElementById("teamFormContent").innerHTML =
+    renderTeamForm(teamName);
 
-        </div>
+document.getElementById("teamStreakContent").innerHTML =
+    renderTeamStreaks(teamName);
 
-        <div class="grid-2">
+document.getElementById("teamRecordContent").innerHTML =
+    renderTeamRecords(teamName);
 
-            ${buildTopRivalsPanel(
-                "One Game Stand (Positiv)",
-                (
-                    rivals?.favoriteRivals?.oneGameStand
-                    || []
-                ).filter(
-                    rival =>
-                        Number(rival.winRate) === 100
-                ).map(rival => ({
-                    ...rival,
-                    lastMatch: getLastTeamMatch(
-                        teamName,
-                        rival.name
-                    )
-                })),
-                "favorite"
-            )}
+document.getElementById(
+    "teamFavoriteContent"
+).innerHTML = `
+    ${buildTopRivalsPanel(
+        "Top 3 Lieblingsgegner",
+        favoriteRivals,
+        "favorite"
+    )}
+`;
 
-            ${buildTopRivalsPanel(
-                "One Game Stand (Negativ)",
-                (
-                    rivals?.fearRivals?.oneGameStand
-                    || []
-                ).filter(
-                    rival =>
-                        Number(rival.winRate) === 0
-                ).map(rival => ({
-                    ...rival,
-                    lastMatch: getLastTeamMatch(
-                        teamName,
-                        rival.name
-                    )
-                })),
-                "fear"
-            )}
+document.getElementById(
+    "teamFearContent"
+).innerHTML = `
+    ${buildTopRivalsPanel(
+        "Top 3 Angstgegner",
+        fearRivals,
+        "fear"
+    )}
+`;
 
-        </div>
-
-        ${buildTeamMatchHistory(teamName)}
-
-    `;
+document.getElementById(
+    "teamHistoryContent"
+).innerHTML =
+    buildTeamMatchHistory(teamName);
 }
 
 
@@ -6054,195 +6394,114 @@ if(
         );
 
     container.innerHTML = `
-        <div class="panel">
-
-            <div class="panel-title">
-                ${playerA} gegen ${playerB}
-            </div>
-
-            <div class="kpi-grid">
-
-                ${createKPI(
-                    "Spiele",
-                    data.matches
-                )}
-
-                ${createKPI(
-                    playerA + " Siege",
-                    data.wins
-                )}
-
-                ${createKPI(
-                    "Unentschieden",
-                    data.draws
-                )}
-
-                ${createKPI(
-                    playerB + " Siege",
-                    data.losses
-                )}
-
-                ${createKPI(
-                    "Tore " + playerA,
-                    data.goals
-                )}
-
-                ${createKPI(
-                    "Tore " + playerB,
-                    data.against
-                )}
-
-                ${createKPI(
-                    "Tordifferenz " + playerA,
-                    signedNumber(
-                        data.goalDifference
-                    )
-                )}
-
-                ${createKPI(
-                    "Siegquote " + playerA,
-                    percent(
-                        data.winRate
-                    )
-                )}
-
-                ${createKPI(
-                    "Siegquote " + playerB,
-                    percent(
-                        playerBWinRate
-                    )
-                )}
-
-                ${createKPI(
-                    "Punkte " + playerA,
-                    playerAPoints
-                )}
-
-                ${createKPI(
-                    "Punkte " + playerB,
-                    playerBPoints
-                )}
-
-                ${createKPI(
-                    "Punkte/Spiel " + playerA,
-                    Number(
-                        data.pointsPerGame
-                    ).toFixed(2)
-                )}
-
-                ${createKPI(
-                    "Punkte/Spiel " + playerB,
-                    playerBPointsPerGame.toFixed(2)
-                )}
-
-            </div>
-
+    <div class="panel">
+        <div class="panel-title">
+            📈 Duellverlauf
         </div>
 
-        <div class="grid-2">
+        <div style="
+            height:420px;
+            margin-top:10px;
+        ">
+            <canvas id="h2hTrendChart"></canvas>
+        </div>
+    </div>
 
-            <div class="panel">
-
-                <div class="panel-title">
-                    Bilanz
-                </div>
-
-                <div style="
-                    display:flex;
-                    align-items:center;
-                    justify-content:center;
-                    gap:18px;
-                    padding:14px 0;
-                    text-align:center;
-                ">
-
-                    <div>
-                        <div style="
-                            color:var(--muted);
-                            margin-bottom:5px;
-                        ">
-                            ${playerA}
-                        </div>
-
-                        <strong style="
-                            font-size:26px;
-                            color:var(--success);
-                        ">
-                            ${data.wins}
-                        </strong>
-                    </div>
-
-                    <div>
-                        <div style="
-                            color:var(--muted);
-                            margin-bottom:5px;
-                        ">
-                            Remis
-                        </div>
-
-                        <strong style="
-                            font-size:26px;
-                        ">
-                            ${data.draws}
-                        </strong>
-                    </div>
-
-                    <div>
-                        <div style="
-                            color:var(--muted);
-                            margin-bottom:5px;
-                        ">
-                            ${playerB}
-                        </div>
-
-                        <strong style="
-                            font-size:26px;
-                            color:var(--danger);
-                        ">
-                            ${data.losses}
-                        </strong>
-                    </div>
-
-                </div>
-
+    <div class="grid-2">
+        <div class="panel">
+            <div class="panel-title">
+                Bilanz
             </div>
 
-            <div class="panel">
-
-                <div class="panel-title">
-                    Torbilanz
-                </div>
-
-                <div style="
-                    text-align:center;
-                    padding:18px 0;
-                ">
-
-                    <strong style="font-size:26px">
-                        ${data.goals}
-                        :
-                        ${data.against}
-                    </strong>
+            <div style="
+                display:flex;
+                justify-content:center;
+                align-items:center;
+                gap:22px;
+                padding:15px 0;
+                text-align:center;
+            ">
+                <div>
+                    <div style="color:var(--muted)">
+                        ${playerA}
+                    </div>
 
                     <div style="
-                        color:var(--muted);
-                        margin-top:8px;
+                        font-size:34px;
+                        color:var(--success);
+                        font-weight:700;
                     ">
-                        aus Sicht von ${playerA}
+                        ${data.wins}
                     </div>
-
                 </div>
 
-            </div>
+                <div>
+                    <div style="color:var(--muted)">
+                        U
+                    </div>
 
+                    <div style="
+                        font-size:34px;
+                        font-weight:700;
+                    ">
+                        ${data.draws}
+                    </div>
+                </div>
+
+                <div>
+                    <div style="color:var(--muted)">
+                        ${playerB}
+                    </div>
+
+                    <div style="
+                        font-size:34px;
+                        color:var(--danger);
+                        font-weight:700;
+                    ">
+                        ${data.losses}
+                    </div>
+                </div>
+            </div>
         </div>
 
-        ${buildHeadToHeadMatches(
-            directMatches,
-            playerA,
-            playerB
-        )}
-    `;
+        <div class="panel">
+            <div class="panel-title">
+                Torbilanz
+            </div>
+
+            <div style="
+                text-align:center;
+                padding:18px 0;
+            ">
+                <strong style="
+                    font-size:34px;
+                ">
+                    ${data.goals}:${data.against}
+                </strong>
+
+                <div style="
+                    color:var(--muted);
+                    margin-top:6px;
+                ">
+                    aus Sicht von ${playerA}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    ${buildHeadToHeadMatches(
+        directMatches,
+        playerA,
+        playerB
+    )}
+`;
+
+renderHeadToHeadTrendChart(
+    directMatches,
+    playerA,
+    playerB
+);
+
 }
 
 function renderTeamHeadToHead(){
@@ -6335,82 +6594,23 @@ function renderTeamHeadToHead(){
                 )
         );
 
-    container.innerHTML = `
-        <div class="panel">
+        container.innerHTML = `
+    <div class="panel">
+        <div class="panel-title">
+            📈 Duellverlauf
+        </div>
+        <div style="
+            height:420px;
+            margin-top:10px;
+        ">
+            <canvas id="h2hTeamTrendChart"></canvas>
+        </div>
+    </div>
 
-            <div class="panel-title">
-                ${teamA} gegen ${teamB}
-            </div>
-
-            <div class="kpi-grid">
-
-                ${createKPI("Spiele", data.matches)}
-
-                ${createKPI(
-                    teamA + " Siege",
-                    data.wins
-                )}
-
-                ${createKPI(
-                    "Unentschieden",
-                    data.draws
-                )}
-
-                ${createKPI(
-                    teamB + " Siege",
-                    data.losses
-                )}
-
-                ${createKPI(
-                    "Tore " + teamA,
-                    data.goals
-                )}
-
-                ${createKPI(
-                    "Tore " + teamB,
-                    data.against
-                )}
-
-                ${createKPI(
-                    "Tordifferenz " + teamA,
-                    signedNumber(
-                        data.goalDifference
-                    )
-                )}
-
-                ${createKPI(
-                    "Siegquote " + teamA,
-                    percent(data.winRate)
-                )}
-
-                ${createKPI(
-                    "Siegquote " + teamB,
-                    percent(teamBWinRate)
-                )}
-
-                ${createKPI(
-                    "Punkte " + teamA,
-                    teamAPoints
-                )}
-
-                ${createKPI(
-                    "Punkte " + teamB,
-                    teamBPoints
-                )}
-
-                ${createKPI(
-                    "Punkte/Spiel " + teamA,
-                    Number(
-                        data.pointsPerGame
-                    ).toFixed(2)
-                )}
-
-                ${createKPI(
-                    "Punkte/Spiel " + teamB,
-                    teamBPointsPerGame.toFixed(2)
-                )}
-
-            </div>
+    <div class="panel">
+        <div class="panel-title">
+            ${teamA} gegen ${teamB}
+        </div>
 
         </div>
 
@@ -6521,6 +6721,12 @@ function renderTeamHeadToHead(){
         )}
 
     `;
+
+	renderTeamHeadToHeadTrendChart(
+    directMatches,
+    teamA,
+    teamB
+);
 }
 
 function signedNumber(
@@ -6666,6 +6872,345 @@ function buildHeadToHeadMatches(
         </div>
     `;
 }
+
+let h2hTrendChart = null;
+
+function renderHeadToHeadTrendChart(
+    matches,
+    playerA,
+    playerB
+){
+    if(h2hTrendChart){
+        h2hTrendChart.destroy();
+    }
+
+    const sortedMatches = [...matches]
+        .sort((a,b)=>{
+            if(Number(a.year) !== Number(b.year)){
+                return Number(a.year) - Number(b.year);
+            }
+
+            return Number(a.matchNo || 0)
+                - Number(b.matchNo || 0);
+        });
+
+    const labels = [];
+    const values = [];
+    const colors = [];
+
+    sortedMatches.forEach((match,index)=>{
+
+        const playerAIsFirst =
+            match.player === playerA;
+
+        const goalsA =
+            Number(
+                playerAIsFirst
+                    ? match.goalsFor
+                    : match.goalsAgainst
+            );
+
+        const goalsB =
+            Number(
+                playerAIsFirst
+                    ? match.goalsAgainst
+                    : match.goalsFor
+            );
+
+        if(goalsA > goalsB){
+
+            values.push(1);
+            colors.push("#22c55e");
+
+        }else if(goalsA < goalsB){
+
+            values.push(-1);
+            colors.push("#ef4444");
+
+        }else{
+
+            values.push(0.35);
+            colors.push("#ffffff");
+        }
+
+        labels.push(index + 1);
+    });
+
+    const ctx =
+        document
+            .getElementById("h2hTrendChart")
+            .getContext("2d");
+
+    h2hTrendChart =
+        new Chart(ctx,{
+            type:"bar",
+
+            data:{
+                labels,
+
+                datasets:[
+                    {
+                        label:"Duellverlauf",
+
+                        data:values,
+
+                        backgroundColor:colors,
+                        borderColor:colors,
+                        borderWidth:1
+                    }
+                ]
+            },
+
+            options:{
+                responsive:true,
+                maintainAspectRatio:false,
+
+                plugins:{
+
+                    legend:{
+                        display:false
+                    },
+
+                    tooltip:{
+                        callbacks:{
+
+                            title:function(context){
+
+                                const idx =
+                                    context[0].dataIndex;
+
+                                return `Spiel ${idx + 1}`;
+                            },
+
+                            label:function(context){
+
+                                const match =
+                                    sortedMatches[
+                                        context.dataIndex
+                                    ];
+
+                                const playerAIsFirst =
+                                    match.player === playerA;
+
+                                const goalsA =
+                                    playerAIsFirst
+                                        ? match.goalsFor
+                                        : match.goalsAgainst;
+
+                                const goalsB =
+                                    playerAIsFirst
+                                        ? match.goalsAgainst
+                                        : match.goalsFor;
+
+                                return [
+                                    `Turnier: ${match.tournament}`,
+                                    `Jahr: ${match.year}`,
+                                    `Runde: ${match.round || "-"}`,
+                                    `${goalsA}:${goalsB}`
+                                ];
+                            }
+                        }
+                    }
+                },
+
+                scales:{
+
+                    x:{
+                        ticks:{
+                            color:"#e5e7eb"
+                        }
+                    },
+
+                    y:{
+                        min:-1,
+                        max:1,
+
+                        ticks:{
+                            color:"#e5e7eb",
+
+                            callback:function(value){
+
+                                if(value === 1){
+                                    return playerA;
+                                }
+
+                                if(value === 0){
+                                    return "";
+                                }
+
+                                if(value === -1){
+                                    return playerB;
+                                }
+
+                                return "";
+                            }
+                        },
+
+                        grid:{
+                            color:
+                                "rgba(255,255,255,0.07)"
+                        }
+                    }
+                }
+            }
+        });
+}
+
+let h2hTeamTrendChart = null;
+
+function renderTeamHeadToHeadTrendChart(
+    matches,
+    teamA,
+    teamB
+){
+    if(h2hTeamTrendChart){
+        h2hTeamTrendChart.destroy();
+    }
+
+    const sortedMatches = [...matches]
+        .sort((a,b)=>{
+            if(Number(a.year) !== Number(b.year)){
+                return Number(a.year) - Number(b.year);
+            }
+            return Number(a.matchNo || 0)
+                - Number(b.matchNo || 0);
+        });
+
+    const labels = [];
+    const values = [];
+    const colors = [];
+
+    sortedMatches.forEach((match,index)=>{
+
+        const teamAIsFirst =
+            match.team === teamA;
+
+        const goalsA =
+            Number(
+                teamAIsFirst
+                    ? match.goalsFor
+                    : match.goalsAgainst
+            );
+
+        const goalsB =
+            Number(
+                teamAIsFirst
+                    ? match.goalsAgainst
+                    : match.goalsFor
+            );
+
+        if(goalsA > goalsB){
+            values.push(1);
+            colors.push("#22c55e");
+        }
+        else if(goalsA < goalsB){
+            values.push(-1);
+            colors.push("#ef4444");
+        }
+        else{
+            values.push(0.35);
+            colors.push("#ffffff");
+        }
+
+        labels.push(index + 1);
+    });
+
+    const ctx =
+        document
+            .getElementById("h2hTeamTrendChart")
+            .getContext("2d");
+
+    h2hTeamTrendChart =
+        new Chart(ctx,{
+            type:"bar",
+            data:{
+                labels,
+                datasets:[
+                    {
+                        data:values,
+                        backgroundColor:colors,
+                        borderColor:colors,
+                        borderWidth:1
+                    }
+                ]
+            },
+            options:{
+                responsive:true,
+                maintainAspectRatio:false,
+                plugins:{
+    legend:{
+        display:false
+    },
+    tooltip:{
+        callbacks:{
+            title:function(context){
+
+                const idx =
+                    context[0].dataIndex;
+
+                return `Spiel ${idx + 1}`;
+            },
+
+            label:function(context){
+
+                const match =
+                    sortedMatches[
+                        context.dataIndex
+                    ];
+
+                const teamAIsFirst =
+                    match.team === teamA;
+
+                const goalsA =
+                    teamAIsFirst
+                        ? match.goalsFor
+                        : match.goalsAgainst;
+
+                const goalsB =
+                    teamAIsFirst
+                        ? match.goalsAgainst
+                        : match.goalsFor;
+
+                return [
+                    `Turnier: ${match.tournament}`,
+                    `Jahr: ${match.year}`,
+                    `Runde: ${match.round || "-"}`,
+                    `${goalsA}:${goalsB}`
+                ];
+            }
+        }
+    }
+},
+                scales:{
+                    x:{
+                        ticks:{
+                            color:"#e5e7eb"
+                        }
+                    },
+                    y:{
+                        min:-1,
+                        max:1,
+                        ticks:{
+                            color:"#e5e7eb",
+                            callback:function(value){
+
+                                if(value === 1){
+                                    return teamA;
+                                }
+
+                                if(value === -1){
+                                    return teamB;
+                                }
+
+                                return "";
+                            }
+                        }
+                    }
+                }
+            }
+        });
+}
+
 
 function buildTeamHeadToHeadMatches(
     matches,
@@ -7211,13 +7756,13 @@ function buildPlayerTable(
         <th>#</th>
         <th>Spieler</th>
         <th>Sp</th>
-        <th>S</th>
-        <th>U</th>
-        <th>N</th>
-        <th>Punkte</th>
-        <th>Tore</th>
-        <th>GT</th>
-        <th>Diff</th>
+	<th class="mobile-hide">S</th>
+	<th class="mobile-hide">U</th>
+	<th class="mobile-hide">N</th>
+	<th>Punkte</th>
+	<th class="mobile-hide">Tore</th>
+	<th class="mobile-hide">GT</th>
+	<th class="mobile-hide">Diff</th>
 
     </tr>
 
@@ -7238,19 +7783,13 @@ function buildPlayerTable(
 
             <td>${player.matches}</td>
 
-            <td>${player.wins}</td>
-
-            <td>${player.draws}</td>
-
-            <td>${player.losses}</td>
-
-            <td>${player.points}</td>
-
-            <td>${player.goals}</td>
-
-            <td>${player.against}</td>
-
-            <td>${player.goalDifference}</td>
+            <td class="mobile-hide">${player.wins}</td>
+		<td class="mobile-hide">${player.draws}</td>
+		<td class="mobile-hide">${player.losses}</td>
+		<td>${player.points}</td>
+		<td class="mobile-hide">${player.goals}</td>
+		<td class="mobile-hide">${player.against}</td>
+		<td class="mobile-hide">${player.goalDifference}</td>
 
         </tr>
         `
@@ -7351,16 +7890,11 @@ function buildTeamTable(
         <th>Team</th>
 
         <th>Sp</th>
-
-        <th>S</th>
-
-        <th>U</th>
-
-        <th>N</th>
-
-        <th>Pkt</th>
-
-        <th>Diff</th>
+	<th class="mobile-hide">S</th>
+	<th class="mobile-hide">U</th>
+	<th class="mobile-hide">N</th>
+	<th>Pkt</th>
+	<th class="mobile-hide">Diff</th>
 
     </tr>
 
@@ -7387,25 +7921,11 @@ function buildTeamTable(
                 ${team.matches}
             </td>
 
-            <td>
-                ${team.wins}
-            </td>
-
-            <td>
-                ${team.draws}
-            </td>
-
-            <td>
-                ${team.losses}
-            </td>
-
-            <td>
-                ${team.points}
-            </td>
-
-            <td>
-                ${team.goalDifference}
-            </td>
+            <td class="mobile-hide">${team.wins}</td>
+		<td class="mobile-hide">${team.draws}</td>
+		<td class="mobile-hide">${team.losses}</td>
+		<td>${team.points}</td>
+		<td class="mobile-hide">${team.goalDifference}</td>
 
         </tr>
         `
@@ -7417,6 +7937,29 @@ function buildTeamTable(
 
     </div>
     `;
+}
+
+function showRecordSection(section){
+
+    document.getElementById("recordKPIsSection").style.display = "none";
+    document.getElementById("recordSingleVictoriesSection").style.display = "none";
+    document.getElementById("recordDoubleVictoriesSection").style.display = "none";
+    document.getElementById("recordSingleGoalsSection").style.display = "none";
+    document.getElementById("recordDoubleGoalsSection").style.display = "none";
+
+    const map = {
+        kpis: "recordKPIsSection",
+        singleVictories: "recordSingleVictoriesSection",
+        doubleVictories: "recordDoubleVictoriesSection",
+        singleGoals: "recordSingleGoalsSection",
+        doubleGoals: "recordDoubleGoalsSection"
+    };
+
+    const target = document.getElementById(map[section]);
+
+    if(target){
+        target.style.display = "block";
+    }
 }
 
 /* ==================================== */
@@ -7479,31 +8022,6 @@ const worstLossStreak =
         b.streaks.single.longestLoss -
         a.streaks.single.longestLoss
     )[0];
-
-    html += createRecordCard(
-        "🏆 Höchster Einzelsieg",
-        records.single
-            ?.highestVictory?.[0]
-    );
-
-    html += createRecordCard(
-        "👥 Höchster Doppelsieg",
-        records.double
-            ?.highestVictory?.[0]
-    );
-
-    html += createRecordCard(
-        "⚽ Torreichstes Einzelspiel",
-        records.single
-            ?.mostGoals?.[0]
-    );
-
-    html += createRecordCard(
-        "⚽ Torreichstes Doppelspiel",
-        records.double
-            ?.mostGoals?.[0]
-    );
-
 
 const playerList =
     Object.values(DATA.single.players);
@@ -7632,8 +8150,62 @@ html += createPlayerRecordCard(
     "Tore pro Spiel"
 );
 
-    container.innerHTML =
-        html;
+    const topSingleVictories =
+    getTopVictories(
+        DATA.single.matches,
+        "single",
+        5
+    );
+
+const topDoubleVictories =
+    getTopVictories(
+        DATA.double.matches,
+        "double",
+        5
+    );
+
+document.getElementById("recordKPIsSection").innerHTML = `
+    <div class="overview-stats-box">
+        <div class="overview-heading">
+            🎯 Rekord-KPIs
+        </div>
+        <div class="record-grid">
+            ${html}
+        </div>
+    </div>
+`;
+
+document.getElementById("recordSingleVictoriesSection").innerHTML =
+    buildTopVictoriesTable(
+        "",
+        topSingleVictories,
+        "single"
+    );
+
+document.getElementById("recordDoubleVictoriesSection").innerHTML =
+    buildTopVictoriesTable(
+        "",
+        topDoubleVictories,
+        "double"
+    );
+
+document.getElementById("recordSingleGoalsSection").innerHTML =
+    buildTopGoalsTable(
+        DATA.records.single.mostGoals,
+        "single"
+    );
+
+document.getElementById("recordDoubleGoalsSection").innerHTML =
+    buildTopGoalsTable(
+        DATA.records.double.mostGoals,
+        "double"
+    );
+
+document.getElementById(
+    "recordSectionSelect"
+).value = "kpis";
+
+showRecordSection("kpis");
 }
 
 function createRecordCard(title, item){
@@ -8390,7 +8962,7 @@ function renderRivals(){
     const rivalries =
         buildLeagueRivalries(
             scope,
-            3
+            4
         );
 
     container.innerHTML = `

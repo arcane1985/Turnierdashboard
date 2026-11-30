@@ -78299,21 +78299,75 @@
           }
         },
         {
-          "name": "Flo",
-          "value": 19,
+          "name": "Luca",
+          "value": 17,
           "data": {
-            "id": "S-2025-Liga Himmelreich-54",
-            "year": 2025,
+            "id": "S-2026-Liga Himmelreich-46",
+            "year": 2026,
             "tournament": "Liga Himmelreich",
-            "matchNo": 54,
-            "round": "Liga 3 - KO-Runde",
-            "player": "Flo",
-            "opponent": "Diet",
-            "goalsFor": 9,
-            "goalsAgainst": 10,
+            "matchNo": 46,
+            "round": "Liga 2 - Finale",
+            "player": "Luca",
+            "opponent": "Robert",
+            "goalsFor": 8,
+            "goalsAgainst": 9,
             "goalDifference": -1,
-            "totalGoals": 19,
+            "totalGoals": 17,
             "result": "L"
+          }
+        },
+        {
+          "name": "Max Powers",
+          "value": 15,
+          "data": {
+            "id": "S-2026-Liga Himmelreich-49",
+            "year": 2026,
+            "tournament": "Liga Himmelreich",
+            "matchNo": 49,
+            "round": "Liga 1 - Halbfinale",
+            "player": "Max Powers",
+            "opponent": "Felix Bla",
+            "goalsFor": 7,
+            "goalsAgainst": 8,
+            "goalDifference": -1,
+            "totalGoals": 15,
+            "result": "L"
+          }
+        },
+        {
+          "name": "Stephan",
+          "value": 15,
+          "data": {
+            "id": "S-2026-Liga Stuttgart-4",
+            "year": 2026,
+            "tournament": "Liga Stuttgart",
+            "matchNo": 4,
+            "round": "Gruppenphase",
+            "player": "Stephan",
+            "opponent": "Flo",
+            "goalsFor": 8,
+            "goalsAgainst": 7,
+            "goalDifference": 1,
+            "totalGoals": 15,
+            "result": "W"
+          }
+        },
+        {
+          "name": "Jonas",
+          "value": 14,
+          "data": {
+            "id": "S-2024-Liga Himmelreich-31",
+            "year": 2024,
+            "tournament": "Liga Himmelreich",
+            "matchNo": 31,
+            "round": "Vorrunde",
+            "player": "Jonas",
+            "opponent": "Andi Fischer",
+            "goalsFor": 8,
+            "goalsAgainst": 6,
+            "goalDifference": 2,
+            "totalGoals": 14,
+            "result": "W"
           }
         }
       ],
@@ -79599,6 +79653,70 @@
             "goalsAgainst": 9,
             "goalDifference": -6,
             "totalGoals": 12,
+            "result": "L"
+          }
+        },
+        {
+          "name": "VfB",
+          "value": 11,
+          "data": {
+            "id": "D-2026-Doppel Himmelreich-16",
+            "year": 2026,
+            "tournament": "Doppel Himmelreich",
+            "matchNo": 16,
+            "round": "Gruppenspiel",
+            "team": "VfB",
+            "players": [
+              "Diet",
+              "Saebi"
+            ],
+            "opponentTeam": "FC Spätzle & Schäufele",
+            "opponentPlayers": [
+              "Simon",
+              "Markus"
+            ],
+            "allPlayers": [
+              "Diet",
+              "Saebi",
+              "Simon",
+              "Markus"
+            ],
+            "goalsFor": 5,
+            "goalsAgainst": 6,
+            "goalDifference": -1,
+            "totalGoals": 11,
+            "result": "L"
+          }
+        },
+        {
+          "name": "Hansa Los Dos",
+          "value": 11,
+          "data": {
+            "id": "D-2025-Doppel Himmelreich-13",
+            "year": 2025,
+            "tournament": "Doppel Himmelreich",
+            "matchNo": 13,
+            "round": "Gruppenspiel",
+            "team": "Hansa Los Dos",
+            "players": [
+              "Micha",
+              "Flo"
+            ],
+            "opponentTeam": "Lupfer FC",
+            "opponentPlayers": [
+              "Bensteiger",
+              "Max Powers"
+            ],
+            "allPlayers": [
+              "Micha",
+              "Flo",
+              "Bensteiger",
+              "Max Powers"
+            ],
+            "goalsFor": 1,
+            "goalsAgainst": 10,
+            "goalDifference": -9,
+            "totalGoals": 11,
             "result": "L"
           }
         }
