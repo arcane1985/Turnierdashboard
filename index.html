@@ -1199,19 +1199,37 @@ EAFC Einzel- und Doppelturniere
 
     <div class="filter-bar">
 
-        <select id="tournamentSelect">
+    	<select id="tournamentYearSelect">
+       	 	<option value="">
+            	Jahr auswählen
+        	</option>
+    	</select>
 
-            <option value="">
-                Turnier auswählen
-            </option>
+    	<select
+        	id="tournamentSelect"
+        	disabled
+    	>
+        <option value="">
+            Turnier auswählen
+        </option>
+    </select>
 
-        </select>
+	</div>
 
-    </div>
+<div
+    id="tournamentRoundContainer"
+    class="filter-bar"
+    style="display:none;"
+>
+    <select id="roundFilter"></select>
 
-    <div
-        id="tournamentsContent"
-    ></div>
+</div>
+
+<div
+    id="tournamentsContent"
+></div>
+
+
 
 </section>
 
@@ -1281,6 +1299,14 @@ function percent(
         || 0
     ).toFixed(2)
     + "%";
+}
+
+function getSelectedRound(){
+
+    return document.getElementById(
+        "roundFilter"
+    )?.value || "all";
+
 }
 
 /* -------------------------------- */
@@ -1465,6 +1491,50 @@ function fillPlayerDropdowns(){
     );
 }
 
+function fillRoundDropdown(){
+
+    const select =
+        document.getElementById(
+            "roundFilter"
+        );
+
+    if(!select){
+        return;
+    }
+
+    select.innerHTML = `
+        <option value="all">
+            Alle Runden
+        </option>
+    `;
+
+    const rounds = [
+        ...new Set([
+            ...(DATA.single.matches || [])
+                .map(match => match.round),
+            ...(DATA.double.matches || [])
+                .map(match => match.round)
+        ])
+    ]
+    .filter(round => round)
+    .sort();
+
+    rounds.forEach(round => {
+
+        select.insertAdjacentHTML(
+            "beforeend",
+            `
+            <option value="${round}">
+                ${round}
+            </option>
+            `
+        );
+
+    });
+
+}
+
+
 function fillTeamDropdown(){
 
     const teams =
@@ -1501,30 +1571,189 @@ function fillTeamDropdown(){
     );
 }
 
-function fillTournamentDropdown(){
+function fillTournamentYearDropdown(){
+
+    const yearSelect =
+        document.getElementById(
+            "tournamentYearSelect"
+        );
+
+    const tournamentSelect =
+        document.getElementById(
+            "tournamentSelect"
+        );
+
+    yearSelect.innerHTML = `
+        <option value="">
+            Jahr auswählen
+        </option>
+    `;
+
+    tournamentSelect.innerHTML = `
+        <option value="">
+            Turnier auswählen
+        </option>
+    `;
+
+    tournamentSelect.disabled =
+        true;
+
+    const years = [
+        ...new Set(
+            Object
+                .values(
+                    DATA.tournaments || {}
+                )
+                .map(tournament =>
+                    Number(tournament.year)
+                )
+                .filter(Number.isFinite)
+        )
+    ]
+    .sort((a, b) => b - a);
+
+    years.forEach(year => {
+
+        yearSelect.insertAdjacentHTML(
+            "beforeend",
+            `
+                <option value="${year}">
+                    ${year}
+                </option>
+            `
+        );
+    });
+}
+
+
+function fillTournamentDropdown(year){
 
     const select =
         document.getElementById(
             "tournamentSelect"
         );
 
-    Object.keys(
-        DATA.tournaments
-    )
-    .sort()
-    .forEach(
-        tournament => {
+    select.innerHTML = `
+        <option value="">
+            Turnier auswählen
+        </option>
+    `;
+
+    document.getElementById(
+        "tournamentsContent"
+    ).innerHTML = "";
+
+    document.getElementById(
+    "tournamentRoundContainer"
+	).style.display = "none";
+
+    if(!year){
+        select.disabled = true;
+        return;
+    }
+
+    const tournaments =
+        Object.entries(
+            DATA.tournaments || {}
+        )
+        .filter(
+            ([, tournament]) =>
+                Number(tournament.year)
+                === Number(year)
+        )
+        .sort(
+            ([, tournamentA],
+             [, tournamentB]) =>
+                String(tournamentA.name)
+                    .localeCompare(
+                        String(tournamentB.name),
+                        "de"
+                    )
+        );
+
+    tournaments.forEach(
+        ([key, tournament]) => {
 
             select.insertAdjacentHTML(
                 "beforeend",
                 `
-                <option value="${tournament}">
-                    ${tournament}
-                </option>
+                    <option value="${key}">
+                        ${tournament.name}
+                    </option>
                 `
             );
         }
     );
+
+    select.disabled = false;
+}
+
+function fillTournamentRounds(tournamentKey){
+
+    const container =
+        document.getElementById(
+            "tournamentRoundContainer"
+        );
+
+    const select =
+        document.getElementById(
+            "roundFilter"
+        );
+
+    if(!container || !select){
+        return;
+    }
+
+    select.innerHTML = `
+        <option value="all">
+            Runde auswählen
+        </option>
+    `;
+
+    if(!tournamentKey){
+
+        container.style.display = "none";
+
+        return;
+    }
+
+    const tournament =
+        DATA.tournaments?.[
+            tournamentKey
+        ];
+
+    if(!tournament){
+
+        container.style.display = "none";
+
+        return;
+    }
+
+    const rounds =
+        [...(tournament.rounds || [])]
+        .filter(round =>
+            round &&
+            round.name
+        )
+        .sort((a, b) =>
+            Number(a.order || 0) -
+            Number(b.order || 0)
+        );
+
+    rounds.forEach(round => {
+
+        select.insertAdjacentHTML(
+            "beforeend",
+            `
+            <option value="${round.name}">
+                ${round.name}
+            </option>
+            `
+        );
+
+    });
+
+    container.style.display = "flex";
 }
 
 
@@ -1535,7 +1764,7 @@ function fillTournamentDropdown(){
 initialize = function(){
     fillPlayerDropdowns();
     fillTeamDropdown();
-    fillTournamentDropdown();
+    fillTournamentYearDropdown();
     if(
     	document.getElementById("h2hMode").value
     	=== "double"
@@ -8768,18 +8997,42 @@ function createSimpleRecordCard(
 
 document
     .getElementById(
+        "tournamentYearSelect"
+    )
+    .addEventListener(
+        "change",
+        event => {
+
+            fillTournamentDropdown(
+                event.target.value
+            );
+
+        }
+    );
+
+document
+    .getElementById(
         "tournamentSelect"
     )
     .addEventListener(
         "change",
         event => {
 
+            const tournamentKey =
+                event.target.value;
+
+            fillTournamentRounds(
+                tournamentKey
+            );
+
             renderTournament(
-                event.target.value
+                tournamentKey
             );
 
         }
     );
+
+
 
 function createPlayerRecordCard(
     title,
@@ -8846,285 +9099,1084 @@ function createPlayerRecordCard(
     `;
 }
 
+function normalizeTournamentName(
+    value
+){
+    return String(
+        value || ""
+    )
+    .toLowerCase()
+    .replace(
+        /\b20\d{2}(?:#\d+)?\b/g,
+        ""
+    )
+    .replaceAll(
+        "ü",
+        "u"
+    )
+    .replaceAll(
+        "ß",
+        "ss"
+    )
+    .replace(
+        /[^a-z0-9]/g,
+        ""
+    );
+}
+
+
+function getTournamentWinners(tournament){
+
+    const playerTitles =
+        DATA.tournamentTitles?.spieler_turniersiege || {};
+
+    const teamTitles =
+        DATA.tournamentTitles?.doppelteam_turniersiege || {};
+
+    const selectedName =
+        normalizeTournamentName(tournament.name);
+
+    const selectedYear =
+        Number(tournament.year);
+
+    const liga1 = [];
+    const liga2 = [];
+    const liga3 = [];
+
+    const players = [];
+    const teams = [];
+
+    Object.entries(playerTitles).forEach(
+        ([playerName, titles]) => {
+
+            (titles || []).forEach(title => {
+
+                const titleName =
+                    normalizeTournamentName(
+                        title.turnier
+                    );
+
+                const correctTournament =
+                    Number(title.jahr) === selectedYear &&
+                    titleName === selectedName;
+
+                if(!correctTournament){
+                    return;
+                }
+
+                if(title.typ === "Liga"){
+                    liga1.push(playerName);
+                }
+                else if(title.typ === "2. Liga"){
+                    liga2.push(playerName);
+                }
+                else if(title.typ === "3. Liga"){
+                    liga3.push(playerName);
+                }
+                else{
+                    players.push(playerName);
+                }
+            });
+        }
+    );
+
+    Object.entries(teamTitles).forEach(
+        ([teamName, titles]) => {
+
+            const found =
+                (titles || []).some(title => {
+
+                    const titleName =
+                        normalizeTournamentName(
+                            title.turnier
+                        );
+
+                    return (
+                        Number(title.jahr) === selectedYear &&
+                        titleName === selectedName
+                    );
+                });
+
+            if(found){
+                teams.push(teamName);
+            }
+        }
+    );
+
+    return {
+        liga1,
+        liga2,
+        liga3,
+        players,
+        teams
+    };
+}
+
 
 function renderTournament(
-    tournamentKey
+    tournamentKey,
+    selectedRound = ""
 ){
-
     const container =
         document.getElementById(
             "tournamentsContent"
         );
 
     if(!tournamentKey){
-
         container.innerHTML = "";
-
         return;
     }
 
     const tournament =
-        DATA.tournaments[
+        DATA.tournaments?.[
             tournamentKey
         ];
 
     if(!tournament){
-
-        container.innerHTML =
-            '<div class="panel">Turnier nicht gefunden</div>';
-
+        container.innerHTML = `
+            <div class="panel">
+                Turnier nicht gefunden.
+            </div>
+        `;
         return;
     }
 
-    const singleMatches =
-        DATA.single.matches.filter(
-            match =>
-                Number(match.year) ===
-                    Number(tournament.year)
-                &&
-                match.tournament ===
-                    tournament.name
-        );
-
-    const doubleMatches =
-        DATA.double.matches.filter(
-            match =>
-                Number(match.year) ===
-                    Number(tournament.year)
-                &&
-                match.tournament ===
-                    tournament.name
-        );
-
-    const allMatches = [
-        ...singleMatches,
-        ...doubleMatches
-    ];
-
-    const totalGoals =
-        allMatches.reduce(
-            (sum, match) =>
-                sum
-                +
-                Number(
-                    match.totalGoals
-                    ??
-                    (
-                        Number(match.goalsFor || 0)
-                        +
-                        Number(match.goalsAgainst || 0)
-                    )
-                ),
-            0
-        );
-
-    container.innerHTML = `
-        <div class="panel">
-
-            <div class="panel-title">
-                ${tournament.name} ${tournament.year}
-            </div>
-
-            <div class="kpi-grid">
-
-                ${createKPI(
-                    "Jahr",
-                    tournament.year
-                )}
-
-                ${createKPI(
-                    "Einzelspiele",
-                    singleMatches.length
-                )}
-
-                ${createKPI(
-                    "Doppelspiele",
-                    doubleMatches.length
-                )}
-
-                ${createKPI(
-                    "Spiele gesamt",
-                    allMatches.length
-                )}
-
-                ${createKPI(
-                    "Tore gesamt",
-                    totalGoals
-                )}
-
-                ${createKPI(
-                    "Teilnehmer",
-                    tournament.players?.length || 0
-                )}
-
-                ${createKPI(
-                    "Teams",
-                    tournament.teams?.length || 0
-                )}
-
-            </div>
-
-        </div>
-
-        ${buildTournamentParticipants(
+    const winners =
+        getTournamentWinners(
             tournament
-        )}
+        );
 
-        ${buildTournamentMatches(
-            singleMatches,
-            doubleMatches
-        )}
-    `;
+    const isLeagueTournament =
+        normalizeTournamentName(
+            tournament.name
+        ).startsWith("liga");
+
+    let winnerHtml = "";
+
+    if(isLeagueTournament){
+
+        const leagueBlocks = [];
+
+        if(winners.liga1.length){
+            leagueBlocks.push(`
+                <div style="
+                    background:var(--card2);
+                    border:1px solid var(--border);
+                    border-radius:10px;
+                    padding:16px;
+                    text-align:center;
+                ">
+                    <div style="
+                        color:var(--muted);
+                        font-size:11px;
+                        font-weight:700;
+                        text-transform:uppercase;
+                        letter-spacing:1px;
+                        margin-bottom:8px;
+                    ">
+                        Liga 1
+                    </div>
+
+                    <div style="
+                        font-size:24px;
+                        font-weight:800;
+                        line-height:1.4;
+                    ">
+                        ${winners.liga1.join("<br>")}
+                    </div>
+                </div>
+            `);
+        }
+
+        if(winners.liga2.length){
+            leagueBlocks.push(`
+                <div style="
+                    background:var(--card2);
+                    border:1px solid var(--border);
+                    border-radius:10px;
+                    padding:16px;
+                    text-align:center;
+                ">
+                    <div style="
+                        color:var(--muted);
+                        font-size:11px;
+                        font-weight:700;
+                        text-transform:uppercase;
+                        letter-spacing:1px;
+                        margin-bottom:8px;
+                    ">
+                        Liga 2
+                    </div>
+
+                    <div style="
+                        font-size:24px;
+                        font-weight:800;
+                        line-height:1.4;
+                    ">
+                        ${winners.liga2.join("<br>")}
+                    </div>
+                </div>
+            `);
+        }
+
+        if(winners.liga3.length){
+            leagueBlocks.push(`
+                <div style="
+                    background:var(--card2);
+                    border:1px solid var(--border);
+                    border-radius:10px;
+                    padding:16px;
+                    text-align:center;
+                ">
+                    <div style="
+                        color:var(--muted);
+                        font-size:11px;
+                        font-weight:700;
+                        text-transform:uppercase;
+                        letter-spacing:1px;
+                        margin-bottom:8px;
+                    ">
+                        Liga 3
+                    </div>
+
+                    <div style="
+                        font-size:24px;
+                        font-weight:800;
+                        line-height:1.4;
+                    ">
+                        ${winners.liga3.join("<br>")}
+                    </div>
+                </div>
+            `);
+        }
+
+        winnerHtml =
+            leagueBlocks.length
+                ? `
+                    <div style="
+                        display:grid;
+                        grid-template-columns:
+                            repeat(
+                                auto-fit,
+                                minmax(180px, 1fr)
+                            );
+                        gap:12px;
+                    ">
+                        ${leagueBlocks.join("")}
+                    </div>
+                `
+                : "–";
+    }
+    else{
+
+    const teamCards = winners.teams.map(teamName => {
+
+        const teamData = DATA.double.teams?.[teamName];
+
+        const latestMatch =
+    teamData?.matches?.[teamData.matches.length - 1];
+
+let players = "";
+
+if (latestMatch) {
+    if (latestMatch.team === teamName) {
+        players = (latestMatch.players || []).join(" / ");
+    } else if (latestMatch.opponentTeam === teamName) {
+        players = (latestMatch.opponentPlayers || []).join(" / ");
+    }
 }
+
+        return `
+            <div style="
+                background:var(--card2);
+                border:1px solid var(--border);
+                border-radius:10px;
+                padding:16px;
+                text-align:center;
+                margin-bottom:12px;
+            ">
+                <div style="
+                    font-size:24px;
+                    font-weight:800;
+                    line-height:1.3;
+                ">
+                    ${teamName}
+                </div>
+
+                <div style="
+                    margin-top:8px;
+                    color:var(--muted);
+                    font-size:12px;
+                ">
+                    ${players}
+                </div>
+            </div>
+        `;
+    });
+
+    const showPlayerCards =
+    winners.teams.length === 0;
+
+const playerCards = showPlayerCards
+    ? winners.players.map(player => `
+        <div style="
+            font-size:24px;
+            font-weight:800;
+            line-height:1.4;
+        ">
+            ${player}
+        </div>
+    `)
+    : [];
+
+    winnerHtml =
+        [...teamCards, ...playerCards].length
+            ? [...teamCards, ...playerCards].join("")
+            : "–";
+}
+
+    const roundFilter =
+    selectedRound && selectedRound !== "all"
+        ? selectedRound
+        : null;
+
+    const showWinner =
+    !selectedRound || selectedRound === "all";
+
+
+const singleMatches =
+    !selectedRound || selectedRound === "all"
+        ? []
+        : (DATA.single.matches || [])
+              .filter(match =>
+                  match.tournament === tournament.name &&
+                  Number(match.year) === Number(tournament.year)
+              )
+              .filter(match =>
+                  match.round === selectedRound
+              );
+
+const doubleMatches =
+    !selectedRound || selectedRound === "all"
+        ? []
+        : (DATA.double.matches || [])
+              .filter(match =>
+                  match.tournament === tournament.name &&
+                  Number(match.year) === Number(tournament.year)
+              )
+              .filter(match =>
+                  match.round === selectedRound
+              );
+
+container.innerHTML = `
+    ${showWinner ? `
+<div class="panel">
+    <div class="overview-heading">
+        🏆 ${tournament.name} ${tournament.year}
+    </div>
+    <div style="
+        text-align:center;
+        padding:24px 12px;
+    ">
+        <div style="
+            color:var(--muted);
+            font-size:12px;
+            font-weight:700;
+            text-transform:uppercase;
+            letter-spacing:1px;
+            margin-bottom:12px;
+        ">
+            Sieger
+        </div>
+        <div style="
+            font-size:28px;
+            font-weight:800;
+            line-height:1.4;
+        ">
+            ${winnerHtml}
+        </div>
+    </div>
+</div>
+` : ""}
+
+    ${selectedRound && selectedRound !== "all" ? `
+    <div class="panel">
+        <div class="overview-heading">
+            📋 ${selectedRound}
+        </div>
+    </div>
+` : ""}
+
+${buildTournamentMatches(
+    singleMatches,
+    doubleMatches
+)}
+`;
+}
+
 
 function buildTournamentMatches(
     singleMatches,
     doubleMatches
 ){
+    const allMatches = [
+        ...(singleMatches || []),
+        ...(doubleMatches || [])
+    ];
+
+    if(allMatches.length === 0){
+        return `
+            <div class="panel">
+                Bitte wähle eine Runde aus.
+            </div>
+        `;
+    }
+
+    const getValidGroup = match => {
+        const group = String(
+            match.group ?? ""
+        ).trim();
+
+        if(
+            !group ||
+            group === "-" ||
+            group.toLowerCase() === "nan" ||
+            group.toLowerCase() === "null" ||
+            group.toLowerCase() === "undefined"
+        ){
+            return "";
+        }
+
+        return group;
+    };
+
+    const isGroupMatch = match => {
+        return (
+            String(match.matchType || "")
+                .toLowerCase()
+                .includes("gruppenspiel")
+            &&
+            Boolean(getValidGroup(match))
+        );
+    };
+
+    const hasGroupMatches =
+        allMatches.some(isGroupMatch);
+
+    const sortMatches = matches => {
+        return [...matches].sort((a, b) => {
+            return (
+                Number(a.matchNo || 0) -
+                Number(b.matchNo || 0)
+            );
+        });
+    };
+
+    const sortGroupNames = groups => {
+        return [...groups].sort((a, b) =>
+            String(a).localeCompare(
+                String(b),
+                "de",
+                {
+                    numeric: true,
+                    sensitivity: "base"
+                }
+            )
+        );
+    };
+
+    const buildSingleTable = matches => {
+        if(!matches.length){
+            return "";
+        }
+
+        const sortedMatches =
+            sortMatches(matches);
+
+        return `
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Spieler</th>
+                            <th>Gegner</th>
+                            <th>Ergebnis</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        ${sortedMatches.map(match => `
+                            <tr>
+                                <td>
+                                    ${match.player}
+                                </td>
+
+                                <td>
+                                    ${match.opponent}
+                                </td>
+
+                                <td>
+                                    <strong>
+                                        ${match.goalsFor}
+                                        :
+                                        ${match.goalsAgainst}
+                                    </strong>
+                                </td>
+                            </tr>
+                        `).join("")}
+                    </tbody>
+                </table>
+            </div>
+        `;
+    };
+
+    const buildDoubleTable = matches => {
+        if(!matches.length){
+            return "";
+        }
+
+        const sortedMatches =
+            sortMatches(matches);
+
+        return `
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Team</th>
+                            <th>Gegner</th>
+                            <th>Ergebnis</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        ${sortedMatches.map(match => `
+                            <tr>
+    <td>
+        <div>
+            <strong>${match.team}</strong>
+
+            <div style="
+                font-size:11px;
+                color:var(--muted);
+                margin-top:2px;
+            ">
+                ${(match.players || [])
+                    .join(" / ")}
+            </div>
+        </div>
+    </td>
+
+    <td>
+        <div>
+            <strong>${match.opponentTeam}</strong>
+
+            <div style="
+                font-size:11px;
+                color:var(--muted);
+                margin-top:2px;
+            ">
+                ${(match.opponentPlayers || [])
+                    .join(" / ")}
+            </div>
+        </div>
+    </td>
+
+    <td>
+        <strong>
+            ${match.goalsFor}
+            :
+            ${match.goalsAgainst}
+        </strong>
+    </td>
+</tr>
+                        `).join("")}
+                    </tbody>
+                </table>
+            </div>
+        `;
+    };
+
+        const buildGroupStandings = (
+    		matches,
+    		type,
+    		groupName
+	) => {
+        if(!matches || matches.length === 0){
+            return "";
+        }
+
+	const isRelativeTable =
+    String(groupName || "")
+        .trim()
+        .toLowerCase()
+    === "champions-league-modus";
+
+        const standings = {};
+
+        const ensureParticipant = name => {
+            const cleanName =
+                String(name || "").trim();
+
+            if(!cleanName){
+                return null;
+            }
+
+            if(!standings[cleanName]){
+                standings[cleanName] = {
+                    name: cleanName,
+                    matches: 0,
+                    wins: 0,
+                    draws: 0,
+                    losses: 0,
+                    goals: 0,
+                    against: 0,
+                    goalDifference: 0,
+                    points: 0
+                };
+            }
+
+            return standings[cleanName];
+        };
+
+        const addResult = (
+            participant,
+            goalsFor,
+            goalsAgainst
+        ) => {
+            if(!participant){
+                return;
+            }
+
+            participant.matches++;
+            participant.goals += goalsFor;
+            participant.against += goalsAgainst;
+            participant.goalDifference =
+                participant.goals -
+                participant.against;
+
+            if(goalsFor > goalsAgainst){
+                participant.wins++;
+                participant.points += 3;
+            }
+            else if(goalsFor < goalsAgainst){
+                participant.losses++;
+            }
+            else{
+                participant.draws++;
+                participant.points += 1;
+            }
+        };
+
+        matches.forEach(match => {
+            const firstName =
+                type === "double"
+                    ? match.team
+                    : match.player;
+
+            const secondName =
+                type === "double"
+                    ? match.opponentTeam
+                    : match.opponent;
+
+            const firstParticipant =
+                ensureParticipant(firstName);
+
+            const secondParticipant =
+                ensureParticipant(secondName);
+
+            const goalsFor =
+                Number(match.goalsFor || 0);
+
+            const goalsAgainst =
+                Number(match.goalsAgainst || 0);
+
+            addResult(
+                firstParticipant,
+                goalsFor,
+                goalsAgainst
+            );
+
+            addResult(
+                secondParticipant,
+                goalsAgainst,
+                goalsFor
+            );
+        });
+
+        const rows =
+    Object.values(standings)
+        .map(row => {
+            const matches =
+                Number(row.matches || 0);
+
+            return {
+                ...row,
+
+                pointsPerGame:
+                    matches > 0
+                        ? row.points / matches
+                        : 0,
+
+                goalsPerGame:
+                    matches > 0
+                        ? row.goals / matches
+                        : 0,
+
+                againstPerGame:
+                    matches > 0
+                        ? row.against / matches
+                        : 0,
+
+                goalDifferencePerGame:
+                    matches > 0
+                        ? row.goalDifference / matches
+                        : 0
+            };
+        })
+        .sort((a, b) => {
+            if(isRelativeTable){
+                const pointsPerGameDifference =
+                    b.pointsPerGame -
+                    a.pointsPerGame;
+
+                if(pointsPerGameDifference !== 0){
+                    return pointsPerGameDifference;
+                }
+
+                const goalDifferencePerGame =
+                    b.goalDifferencePerGame -
+                    a.goalDifferencePerGame;
+
+                if(goalDifferencePerGame !== 0){
+                    return goalDifferencePerGame;
+                }
+
+                const goalsPerGameDifference =
+                    b.goalsPerGame -
+                    a.goalsPerGame;
+
+                if(goalsPerGameDifference !== 0){
+                    return goalsPerGameDifference;
+                }
+
+                const againstPerGameDifference =
+                    a.againstPerGame -
+                    b.againstPerGame;
+
+                if(againstPerGameDifference !== 0){
+                    return againstPerGameDifference;
+                }
+            }
+            else{
+                const pointsDifference =
+                    b.points - a.points;
+
+                if(pointsDifference !== 0){
+                    return pointsDifference;
+                }
+
+                const goalDifference =
+                    b.goalDifference -
+                    a.goalDifference;
+
+                if(goalDifference !== 0){
+                    return goalDifference;
+                }
+
+                const goalsDifference =
+                    b.goals - a.goals;
+
+                if(goalsDifference !== 0){
+                    return goalsDifference;
+                }
+            }
+
+            return a.name.localeCompare(
+                b.name,
+                "de"
+            );
+        });
+
+        if(rows.length === 0){
+            return "";
+        }
+
+        return `
+            <div style="
+                margin-top:16px;
+            ">
+                <div style="
+                    color:var(--muted);
+                    font-size:11px;
+                    font-weight:700;
+                    margin-bottom:8px;
+                ">
+                    Tabelle
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            ${
+    isRelativeTable
+    ? `
+    <tr>
+        <th>#</th>
+        <th>${type === "double" ? "Team" : "Spieler"}</th>
+        <th>Sp</th>
+        <th>Rel. Tore</th>
+        <th>Rel. GT</th>
+        <th>Rel. Diff.</th>
+        <th>Rel. Pkt.</th>
+    </tr>
+    `
+    : `
+    <tr>
+        <th>#</th>
+        <th>${type === "double" ? "Team" : "Spieler"}</th>
+        <th>Sp</th>
+        <th>S</th>
+        <th>U</th>
+        <th>N</th>
+        <th>Tore</th>
+        <th>Diff.</th>
+        <th>Pkt.</th>
+    </tr>
+    `
+}
+                        </thead>
+
+                        <tbody>
+                            ${rows.map(
+                                (row, index) => `
+                                    ${
+    isRelativeTable
+    ? `
+    <tr>
+        <td><strong>${index + 1}</strong></td>
+        <td><strong>${row.name}</strong></td>
+        <td>${row.matches}</td>
+        <td>${row.goalsPerGame.toFixed(2)}</td>
+        <td>${row.againstPerGame.toFixed(2)}</td>
+        <td>
+            ${row.goalDifferencePerGame > 0 ? "+" : ""}
+            ${row.goalDifferencePerGame.toFixed(2)}
+        </td>
+        <td>
+            <strong>
+                ${row.pointsPerGame.toFixed(2)}
+            </strong>
+        </td>
+    </tr>
+    `
+    : `
+    <tr>
+        <td><strong>${index + 1}</strong></td>
+        <td><strong>${row.name}</strong></td>
+        <td>${row.matches}</td>
+        <td>${row.wins}</td>
+        <td>${row.draws}</td>
+        <td>${row.losses}</td>
+        <td>${row.goals}:${row.against}</td>
+        <td>${row.goalDifference > 0 ? "+" : ""}${row.goalDifference}</td>
+        <td><strong>${row.points}</strong></td>
+    </tr>
+    `
+}
+                                `
+                            ).join("")}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        `;
+    };
+
+    const isSweetCornerCup = matches => {
+        return matches.some(match =>
+            normalizeTournamentName(
+                match.tournament
+            ) === "susseseckcup"
+        );
+    };
+
+    /*
+     * Normale Runde ohne Gruppeneinteilung
+     */
+    if(!hasGroupMatches){
+        let html = "";
+
+        if(singleMatches.length > 0){
+            html += `
+                <div class="panel">
+                    <div class="panel-title">
+                        Einzelspiele
+                    </div>
+
+                    ${buildSingleTable(
+                        singleMatches
+                    )}
+                </div>
+            `;
+        }
+
+        if(doubleMatches.length > 0){
+            html += `
+                <div class="panel">
+                    <div class="panel-title">
+                        Doppelspiele
+                    </div>
+
+                    ${buildDoubleTable(
+                        doubleMatches
+                    )}
+                </div>
+            `;
+        }
+
+        return html;
+    }
+
+    /*
+     * Gruppenspiele nach Gruppe sortieren
+     */
+    const groupNames = sortGroupNames(
+        new Set(
+            allMatches
+                .filter(isGroupMatch)
+                .map(getValidGroup)
+        )
+    );
 
     let html = "";
 
-    if(singleMatches.length > 0){
+    groupNames.forEach(groupName => {
+        const groupSingleMatches =
+            singleMatches.filter(match =>
+                isGroupMatch(match) &&
+                getValidGroup(match) === groupName
+            );
+
+        const groupDoubleMatches =
+            doubleMatches.filter(match =>
+                isGroupMatch(match) &&
+                getValidGroup(match) === groupName
+            );
 
         html += `
             <div class="panel">
-
-                <div class="panel-title">
-                    Einzelspiele
+                <div
+                    class="panel-title"
+                    style="
+                        color:var(--accent2);
+                        margin-bottom:14px;
+                    "
+                >
+                    ${groupName}
                 </div>
 
-                <div class="table-wrapper">
+                ${groupSingleMatches.length ? `
+                    <div
+                        style="
+                            color:var(--muted);
+                            font-size:11px;
+                            font-weight:700;
+                            margin-bottom:8px;
+                        "
+                    >
+                        Einzelspiele
+                    </div>
 
-                    <table>
+                                        ${buildSingleTable(
+                        groupSingleMatches
+                    )}
 
-                        <thead>
-                            <tr>
-                                <th>Nr.</th>
-                                <th>Runde</th>
-                                <th>Spieler</th>
-                                <th>Gegner</th>
-                                <th>Ergebnis</th>
-                            </tr>
-                        </thead>
+                    ${
+                        !isSweetCornerCup(
+                            groupSingleMatches
+                        )
+                            ? buildGroupStandings(
+    groupSingleMatches,
+    "single",
+    groupName
+)
+                            : ""
+                    }
+                ` : ""}
 
-                        <tbody>
+                ${groupDoubleMatches.length ? `
+                    <div
+                        style="
+                            color:var(--muted);
+                            font-size:11px;
+                            font-weight:700;
+                            margin-top:
+                                ${groupSingleMatches.length
+                                    ? "16px"
+                                    : "0"};
+                            margin-bottom:8px;
+                        "
+                    >
+                        Doppelspiele
+                    </div>
 
-                            ${singleMatches.map(
-                                match => `
-                                    <tr>
-                                        <td>
-                                            ${match.matchNo ?? "-"}
-                                        </td>
+                                        ${buildDoubleTable(
+                        groupDoubleMatches
+                    )}
 
-                                        <td>
-                                            ${match.round || "-"}
-                                        </td>
-
-                                        <td>
-                                            ${match.player}
-                                        </td>
-
-                                        <td>
-                                            ${match.opponent}
-                                        </td>
-
-                                        <td>
-                                            ${match.goalsFor}
-                                            :
-                                            ${match.goalsAgainst}
-                                        </td>
-                                    </tr>
-                                `
-                            ).join("")}
-
-                        </tbody>
-
-                    </table>
-
-                </div>
-
+                    ${
+                        !isSweetCornerCup(
+                            groupDoubleMatches
+                        )
+                            ? buildGroupStandings(
+    groupDoubleMatches,
+    "double",
+    groupName
+)
+                            : ""
+                    }
+                ` : ""}
             </div>
         `;
-    }
+    });
 
-    if(doubleMatches.length > 0){
+    /*
+     * Sicherheitsblock für Spiele ohne brauchbare Gruppe
+     */
+    const ungroupedSingleMatches =
+        singleMatches.filter(match =>
+            !isGroupMatch(match)
+        );
 
-        html += `
-            <div class="panel">
-
-                <div class="panel-title">
-                    Doppelspiele
-                </div>
-
-                <div class="table-wrapper">
-
-                    <table>
-
-                        <thead>
-                            <tr>
-                                <th>Nr.</th>
-                                <th>Runde</th>
-                                <th>Team</th>
-                                <th>Gegner</th>
-                                <th>Spieler</th>
-                                <th>Ergebnis</th>
-                            </tr>
-                        </thead>
-
-                        <tbody>
-
-                            ${doubleMatches.map(
-                                match => `
-                                    <tr>
-                                        <td>
-                                            ${match.matchNo ?? "-"}
-                                        </td>
-
-                                        <td>
-                                            ${match.round || "-"}
-                                        </td>
-
-                                        <td>
-                                            ${match.team}
-                                        </td>
-
-                                        <td>
-                                            ${match.opponentTeam}
-                                        </td>
-
-                                        <td>
-                                            ${(match.players || [])
-                                                .join(" / ")}
-                                        </td>
-
-                                        <td>
-                                            ${match.goalsFor}
-                                            :
-                                            ${match.goalsAgainst}
-                                        </td>
-                                    </tr>
-                                `
-                            ).join("")}
-
-                        </tbody>
-
-                    </table>
-
-                </div>
-
-            </div>
-        `;
-    }
+    const ungroupedDoubleMatches =
+        doubleMatches.filter(match =>
+            !isGroupMatch(match)
+        );
 
     if(
-        singleMatches.length === 0
-        &&
-        doubleMatches.length === 0
+        ungroupedSingleMatches.length ||
+        ungroupedDoubleMatches.length
     ){
-
-        html = `
+        html += `
             <div class="panel">
-                Keine Spiele für dieses Turnier gefunden.
+                <div class="panel-title">
+                    Weitere Spiele
+                </div>
+
+                ${ungroupedSingleMatches.length
+                    ? buildSingleTable(
+                        ungroupedSingleMatches
+                    )
+                    : ""
+                }
+
+                ${ungroupedDoubleMatches.length
+                    ? buildDoubleTable(
+                        ungroupedDoubleMatches
+                    )
+                    : ""
+                }
             </div>
         `;
     }
@@ -9616,6 +10668,24 @@ function buildSelectedRivalProfile(
     `;
 }
 
+document
+    .getElementById("roundFilter")
+    ?.addEventListener(
+        "change",
+        function(){
+            const tournamentKey =
+                document.getElementById(
+                    "tournamentSelect"
+                ).value;
+
+            if(tournamentKey){
+                renderTournament(
+                    tournamentKey,
+                    this.value
+                );
+            }
+        }
+    );
 
 
 
