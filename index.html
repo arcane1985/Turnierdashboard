@@ -833,29 +833,9 @@ EAFC Einzel- und Doppelturniere
             "
         ></div>
 
-        <div class="grid-2">
-
-            <div class="kpi-card">
-                <div class="kpi-value">
-                    –
-                </div>
-
-                <div class="kpi-title">
-                    Gespielte Turniere
-                </div>
-            </div>
-
-            <div class="kpi-card">
-                <div class="kpi-value">
-                    –
-                </div>
-
-                <div class="kpi-title">
-                    Gewonnene Titel
-                </div>
-            </div>
-
-        </div>
+        <div
+    		id="playerTitlesContent"
+	></div>
 
         <div
             style="
@@ -864,7 +844,6 @@ EAFC Einzel- und Doppelturniere
                 text-align:center;
             "
         >
-            Turnierteilnahmen und Titel werden später ergänzt.
         </div>
 
     </div>
@@ -1010,39 +989,7 @@ EAFC Einzel- und Doppelturniere
                 "
             ></div>
 
-            <div class="grid-2">
-
-                <div class="kpi-card">
-                    <div class="kpi-value">
-                        –
-                    </div>
-
-                    <div class="kpi-title">
-                        Gespielte Turniere
-                    </div>
-                </div>
-
-                <div class="kpi-card">
-                    <div class="kpi-value">
-                        –
-                    </div>
-
-                    <div class="kpi-title">
-                        Gewonnene Titel
-                    </div>
-                </div>
-
-            </div>
-
-            <div
-                style="
-                    margin-top:14px;
-                    color:var(--muted);
-                    text-align:center;
-                "
-            >
-                Turnierteilnahmen und Titel werden später ergänzt.
-            </div>
+            <div id="teamTitlesContent"></div>
 
         </div>
     </div>
@@ -3091,6 +3038,131 @@ function showPlayerSection(section){
         "block";
 }
 
+function buildPlayerTitles(playerName){
+
+    const titles =
+        DATA.tournamentTitles
+            ?.spieler_turniersiege
+            ?.[playerName]
+        || [];
+
+    if(titles.length === 0){
+
+        return `
+            <div class="kpi-card">
+
+                <div class="kpi-value">
+                    0
+                </div>
+
+                <div class="kpi-title">
+                    Gewonnene Titel
+                </div>
+
+            </div>
+        `;
+    }
+
+    const groupedTitles = {};
+
+    titles.forEach(title => {
+
+        const category =
+            title.typ || "Sonstige";
+
+        if(!groupedTitles[category]){
+            groupedTitles[category] = [];
+        }
+
+        groupedTitles[category].push(
+            title
+        );
+    });
+
+    const categoryOrder = [
+        "Zufallspokal",
+        "Süßes-Eck-Cup",
+        "Liga",
+        "2. Liga",
+        "3. Liga",
+        "Doppel"
+    ];
+
+    const categories =
+        Object.keys(groupedTitles)
+        .sort((a, b) => {
+
+            const indexA =
+                categoryOrder.indexOf(a);
+
+            const indexB =
+                categoryOrder.indexOf(b);
+
+            return (
+                indexA === -1
+                    ? 999
+                    : indexA
+            )
+            -
+            (
+                indexB === -1
+                    ? 999
+                    : indexB
+            );
+        });
+
+    return `
+        <div class="overview-heading">
+            🏆 Gewonnene Titel
+        </div>
+
+        <div class="record-grid">
+
+            ${categories.map(category => {
+
+                const categoryTitles =
+                    groupedTitles[category]
+                    .sort((a, b) =>
+                        Number(a.jahr || 0)
+                        -
+                        Number(b.jahr || 0)
+                    );
+
+                return `
+                    <div class="kpi-card">
+
+                        <div class="kpi-value">
+                            ${categoryTitles.length}
+                        </div>
+
+                        <div class="kpi-title">
+                            ${category}
+                        </div>
+
+                        <div style="
+                            margin-top:14px;
+                            color:var(--muted);
+                            font-size:11px;
+                            line-height:1.6;
+                            text-transform:none;
+                            letter-spacing:0;
+                        ">
+                            ${categoryTitles
+                                .map(title =>
+                                    title.turnier
+                                )
+                                .join("<br>")
+                            }
+                        </div>
+
+                    </div>
+                `;
+
+            }).join("")}
+
+        </div>
+    `;
+}
 
 function renderPlayer(
     playerName
@@ -3258,6 +3330,15 @@ createCompactStatsRow({
     		)
     		.textContent =
     			playerName;
+
+	document
+    		.getElementById(
+        		"playerTitlesContent"
+    		)
+    		.innerHTML =
+        		buildPlayerTitles(
+            			playerName
+        		);
 
 	showPlayerSection(
     		"home"
@@ -5124,6 +5205,90 @@ document
         renderTeam(event.target.value);
     });
 
+function buildTeamTitles(teamName){
+
+    const titles =
+        DATA.tournamentTitles
+            ?.doppelteam_turniersiege
+            ?.[teamName]
+        || [];
+
+    if(titles.length === 0){
+
+        return `
+            <div class="overview-heading">
+                🏆 Gewonnene Titel
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-value">
+                    0
+                </div>
+
+                <div class="kpi-title">
+                    Gewonnene Titel
+                </div>
+            </div>
+        `;
+    }
+
+    const sortedTitles =
+        [...titles].sort((a, b) => {
+
+            const yearDifference =
+                Number(a.jahr || 0)
+                -
+                Number(b.jahr || 0);
+
+            if(yearDifference !== 0){
+                return yearDifference;
+            }
+
+            return String(a.turnier || "")
+                .localeCompare(
+                    String(b.turnier || ""),
+                    "de"
+                );
+        });
+
+    return `
+        <div class="overview-heading">
+            🏆 Gewonnene Titel
+        </div>
+
+        <div class="record-grid">
+            <div class="kpi-card">
+
+                <div class="kpi-value">
+                    ${sortedTitles.length}
+                </div>
+
+                <div class="kpi-title">
+                    Doppel
+                </div>
+
+                <div style="
+                    margin-top:14px;
+                    color:var(--muted);
+                    font-size:11px;
+                    line-height:1.6;
+                    text-transform:none;
+                    letter-spacing:0;
+                ">
+                    ${sortedTitles
+                        .map(title =>
+                            title.turnier
+                        )
+                        .join("<br>")
+                    }
+                </div>
+
+            </div>
+        </div>
+    `;
+}
+
+
 function renderTeam(teamName){
     
     document
@@ -5229,6 +5394,12 @@ function showTeamSection(section){
         teamHomeName.textContent =
             "";
 
+        document
+    		.getElementById(
+        		"teamTitlesContent"
+    		)
+    		.innerHTML = "";
+
         teamContainers.forEach(id => {
             const container =
                 document.getElementById(id);
@@ -5272,6 +5443,15 @@ function showTeamSection(section){
 
     teamHomeName.textContent =
         teamName;
+
+    document
+    	.getElementById(
+        	"teamTitlesContent"
+    	)
+    	.innerHTML =
+        	buildTeamTitles(
+            		teamName
+        	);
 
     renderTeamSummary(teamName);
 
@@ -7965,6 +8145,99 @@ function showRecordSection(section){
 /* ==================================== */
 /* REKORDBUCH */
 /* ==================================== */
+function createTournamentWinnerRecordCard(
+    title,
+    recordKey
+){
+    const winners =
+        DATA.tournamentTitles
+            ?.rekordsieger
+            ?.[recordKey]
+        || [];
+
+    if(winners.length === 0){
+        return `
+            <div class="record-card" style="
+                text-align:center;
+                display:flex;
+                flex-direction:column;
+                justify-content:center;
+                min-height:200px;
+            ">
+                <h3 style="
+                    margin-bottom:16px;
+                ">
+                    🏆 ${title}
+                </h3>
+
+                <div style="
+                    font-size:42px;
+                    font-weight:700;
+                    color:var(--accent2);
+                    line-height:1;
+                    margin-bottom:12px;
+                ">
+                    0
+                </div>
+
+                <div style="
+                    font-size:11px;
+                    color:var(--muted);
+                ">
+                    Keine Titel vorhanden
+                </div>
+            </div>
+        `;
+    }
+
+    const titleCount =
+        Number(
+            winners[0]?.titles
+            || 0
+        );
+
+    const names =
+        winners
+        .map(winner =>
+            winner.name
+        )
+        .filter(Boolean);
+
+    return `
+        <div class="record-card" style="
+            text-align:center;
+            display:flex;
+            flex-direction:column;
+            justify-content:center;
+            min-height:200px;
+        ">
+            <h3 style="
+                margin-bottom:16px;
+            ">
+                🏆 ${title}
+            </h3>
+
+            <div style="
+                font-size:42px;
+                font-weight:700;
+                color:var(--accent2);
+                line-height:1;
+                margin-bottom:12px;
+            ">
+                ${titleCount}
+            </div>
+
+            <div style="
+                font-size:11px;
+                color:var(--muted);
+                line-height:1.6;
+            ">
+                ${names.join("<br>")}
+            </div>
+        </div>
+    `;
+}
+
 
 function renderRecords(){
 
@@ -8134,7 +8407,7 @@ html += createPlayerRecordCard(
         ) /
         spectacle.singleStats.matches
     ).toFixed(2),
-    "Tore pro Spiel"
+    "Gesamttore pro Spiel"
 );
 
 html += createPlayerRecordCard(
@@ -8147,7 +8420,37 @@ html += createPlayerRecordCard(
         ) /
         lowScoring.singleStats.matches
     ).toFixed(2),
-    "Tore pro Spiel"
+    "Gesamttore pro Spiel"
+);
+
+html += createTournamentWinnerRecordCard(
+    "Rekordsieger Liga 1",
+    "Liga"
+);
+
+html += createTournamentWinnerRecordCard(
+    "Rekordsieger Liga 2",
+    "2. Liga"
+);
+
+html += createTournamentWinnerRecordCard(
+    "Rekordsieger Liga 3",
+    "3. Liga"
+);
+
+html += createTournamentWinnerRecordCard(
+    "Rekordsieger Doppel",
+    "Doppel"
+);
+
+html += createTournamentWinnerRecordCard(
+    "Rekordsieger Zufallspokal",
+    "Zufallspokal"
+);
+
+html += createTournamentWinnerRecordCard(
+    "Rekordsieger Süßes-Eck-Cup",
+    "Süßes-Eck-Cup"
 );
 
     const topSingleVictories =

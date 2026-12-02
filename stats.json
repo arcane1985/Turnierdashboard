@@ -161,7 +161,7 @@
         "year": 2024,
         "tournament": "Zufallspokal",
         "matchNo": 12,
-        "round": "Lucky Loser",
+        "round": "KO-Spiel",
         "player": "Diet",
         "opponent": "Robert",
         "goalsFor": 0,
@@ -175,7 +175,7 @@
         "year": 2024,
         "tournament": "Zufallspokal",
         "matchNo": 13,
-        "round": "Lucky Loser",
+        "round": "KO-Spiel",
         "player": "Andy Fr.",
         "opponent": "Kolja",
         "goalsFor": 4,
@@ -189,7 +189,7 @@
         "year": 2024,
         "tournament": "Zufallspokal",
         "matchNo": 14,
-        "round": "Lucky Loser",
+        "round": "KO-Spiel",
         "player": "Yps",
         "opponent": "Maxi",
         "goalsFor": 0,
@@ -203,7 +203,7 @@
         "year": 2024,
         "tournament": "Zufallspokal",
         "matchNo": 15,
-        "round": "Lucky Loser",
+        "round": "KO-Spiel",
         "player": "Jonas",
         "opponent": "Robert",
         "goalsFor": 2,
@@ -217,7 +217,7 @@
         "year": 2024,
         "tournament": "Zufallspokal",
         "matchNo": 16,
-        "round": "Lucky Loser",
+        "round": "KO-Spiel",
         "player": "Jakob",
         "opponent": "Andy Fr.",
         "goalsFor": 1,
@@ -231,7 +231,7 @@
         "year": 2024,
         "tournament": "Zufallspokal",
         "matchNo": 17,
-        "round": "Lucky Loser",
+        "round": "KO-Spiel",
         "player": "Yannik",
         "opponent": "Maxi",
         "goalsFor": 6,
@@ -245,7 +245,7 @@
         "year": 2024,
         "tournament": "Zufallspokal",
         "matchNo": 18,
-        "round": "Lucky Loser",
+        "round": "KO-Spiel",
         "player": "Max Powers",
         "opponent": "Stephan",
         "goalsFor": 8,
@@ -287,7 +287,7 @@
         "year": 2024,
         "tournament": "Zufallspokal",
         "matchNo": 21,
-        "round": "Lucky Loser",
+        "round": "KO-Spiel",
         "player": "Robert",
         "opponent": "Andy Fr.",
         "goalsFor": 2,
@@ -301,7 +301,7 @@
         "year": 2024,
         "tournament": "Zufallspokal",
         "matchNo": 22,
-        "round": "Lucky Loser",
+        "round": "KO-Spiel",
         "player": "Yannik",
         "opponent": "Max Powers",
         "goalsFor": 0,
@@ -315,7 +315,7 @@
         "year": 2024,
         "tournament": "Zufallspokal",
         "matchNo": 23,
-        "round": "Lucky Loser",
+        "round": "KO-Spiel",
         "player": "Bensteiger",
         "opponent": "Max Powers",
         "goalsFor": 4,
@@ -330,6 +330,20 @@
         "tournament": "Zufallspokal",
         "matchNo": 24,
         "round": "KO-Spiel",
+        "player": "Luca",
+        "opponent": "Andy Fr.",
+        "goalsFor": 4,
+        "goalsAgainst": 2,
+        "goalDifference": 2,
+        "totalGoals": 6,
+        "result": "W"
+      },
+      {
+        "id": "S-2024-Zufallspokal-25",
+        "year": 2024,
+        "tournament": "Zufallspokal",
+        "matchNo": 25,
+        "round": "KO-Spiel",
         "player": "Saebi",
         "opponent": "Phil",
         "goalsFor": 5,
@@ -339,11 +353,11 @@
         "result": "W"
       },
       {
-        "id": "S-2024-Zufallspokal-25",
+        "id": "S-2024-Zufallspokal-26",
         "year": 2024,
         "tournament": "Zufallspokal",
-        "matchNo": 25,
-        "round": "Lucky Loser",
+        "matchNo": 26,
+        "round": "KO-Spiel",
         "player": "Bensteiger",
         "opponent": "Luca",
         "goalsFor": 5,
@@ -353,11 +367,11 @@
         "result": "W"
       },
       {
-        "id": "S-2024-Zufallspokal-26",
+        "id": "S-2024-Zufallspokal-27",
         "year": 2024,
         "tournament": "Zufallspokal",
-        "matchNo": 26,
-        "round": "Lucky Loser",
+        "matchNo": 27,
+        "round": "KO-Spiel",
         "player": "Phil",
         "opponent": "Bensteiger",
         "goalsFor": 3,
@@ -367,11 +381,11 @@
         "result": "L"
       },
       {
-        "id": "S-2024-Zufallspokal-27",
+        "id": "S-2024-Zufallspokal-28",
         "year": 2024,
         "tournament": "Zufallspokal",
-        "matchNo": 27,
-        "round": "Finale",
+        "matchNo": 28,
+        "round": "KO-Spiel",
         "player": "Saebi",
         "opponent": "Bensteiger",
         "goalsFor": 1,
@@ -379,20 +393,6 @@
         "goalDifference": -2,
         "totalGoals": 4,
         "result": "L"
-      },
-      {
-        "id": "S-2024-Zufallspokal-28",
-        "year": 2024,
-        "tournament": "Zufallspokal",
-        "matchNo": 28,
-        "round": "Lucky Loser",
-        "player": "Luca",
-        "opponent": "Andy Fr.",
-        "goalsFor": 4,
-        "goalsAgainst": 2,
-        "goalDifference": 2,
-        "totalGoals": 6,
-        "result": "W"
       },
       {
         "id": "S-2024-Süßes Eck Cup-1",
@@ -567,7 +567,7 @@
         "year": 2024,
         "tournament": "Liga Himmelreich",
         "matchNo": 1,
-        "round": "Vorrunde",
+        "round": "Gruppenspiel",
         "player": "Phil",
         "opponent": "Bensteiger",
         "goalsFor": 4,
@@ -581,7 +581,7 @@
         "year": 2024,
         "tournament": "Liga Himmelreich",
         "matchNo": 2,
-        "round": "Vorrunde",
+        "round": "Gruppenspiel",
         "player": "Yannik",
         "opponent": "Maxi",
         "goalsFor": 3,
@@ -595,7 +595,7 @@
         "year": 2024,
         "tournament": "Liga Himmelreich",
         "matchNo": 3,
-        "round": "Vorrunde",
+        "round": "Gruppenspiel",
         "player": "Robert",
         "opponent": "Kolja",
         "goalsFor": 2,
@@ -609,7 +609,7 @@
         "year": 2024,
         "tournament": "Liga Himmelreich",
         "matchNo": 4,
-        "round": "Vorrunde",
+        "round": "Gruppenspiel",
         "player": "Jonas",
         "opponent": "Diet",
         "goalsFor": 2,
@@ -623,7 +623,7 @@
         "year": 2024,
         "tournament": "Liga Himmelreich",
         "matchNo": 5,
-        "round": "Vorrunde",
+        "round": "Gruppenspiel",
         "player": "Stephan",
         "opponent": "Andy Fr.",
         "goalsFor": 0,
@@ -637,7 +637,7 @@
         "year": 2024,
         "tournament": "Liga Himmelreich",
         "matchNo": 6,
-        "round": "Vorrunde",
+        "round": "Gruppenspiel",
         "player": "Max Powers",
         "opponent": "Luca",
         "goalsFor": 5,
@@ -651,7 +651,7 @@
         "year": 2024,
         "tournament": "Liga Himmelreich",
         "matchNo": 7,
-        "round": "Vorrunde",
+        "round": "Gruppenspiel",
         "player": "Yps",
         "opponent": "Saebi",
         "goalsFor": 3,
@@ -665,7 +665,7 @@
         "year": 2024,
         "tournament": "Liga Himmelreich",
         "matchNo": 8,
-        "round": "Vorrunde",
+        "round": "Gruppenspiel",
         "player": "Yannik",
         "opponent": "Robert",
         "goalsFor": 3,
@@ -679,7 +679,7 @@
         "year": 2024,
         "tournament": "Liga Himmelreich",
         "matchNo": 9,
-        "round": "Vorrunde",
+        "round": "Gruppenspiel",
         "player": "Maxi",
         "opponent": "Kolja",
         "goalsFor": 2,
@@ -693,7 +693,7 @@
         "year": 2024,
         "tournament": "Liga Himmelreich",
         "matchNo": 10,
-        "round": "Vorrunde",
+        "round": "Gruppenspiel",
         "player": "Jakob",
         "opponent": "Diet",
         "goalsFor": 0,
@@ -707,7 +707,7 @@
         "year": 2024,
         "tournament": "Liga Himmelreich",
         "matchNo": 11,
-        "round": "Vorrunde",
+        "round": "Gruppenspiel",
         "player": "Stephan",
         "opponent": "Jonas",
         "goalsFor": 4,
@@ -721,7 +721,7 @@
         "year": 2024,
         "tournament": "Liga Himmelreich",
         "matchNo": 12,
-        "round": "Vorrunde",
+        "round": "Gruppenspiel",
         "player": "Andi Fischer",
         "opponent": "Alex",
         "goalsFor": 3,
@@ -735,7 +735,7 @@
         "year": 2024,
         "tournament": "Liga Himmelreich",
         "matchNo": 13,
-        "round": "Vorrunde",
+        "round": "Gruppenspiel",
         "player": "Yps",
         "opponent": "Bensteiger",
         "goalsFor": 2,
@@ -749,7 +749,7 @@
         "year": 2024,
         "tournament": "Liga Himmelreich",
         "matchNo": 14,
-        "round": "Vorrunde",
+        "round": "Gruppenspiel",
         "player": "Yannik",
         "opponent": "Kolja",
         "goalsFor": 5,
@@ -763,7 +763,7 @@
         "year": 2024,
         "tournament": "Liga Himmelreich",
         "matchNo": 15,
-        "round": "Vorrunde",
+        "round": "Gruppenspiel",
         "player": "Robert",
         "opponent": "Maxi",
         "goalsFor": 6,
@@ -777,7 +777,7 @@
         "year": 2024,
         "tournament": "Liga Himmelreich",
         "matchNo": 16,
-        "round": "Vorrunde",
+        "round": "Gruppenspiel",
         "player": "Jonas",
         "opponent": "Jakob",
         "goalsFor": 8,
@@ -791,7 +791,7 @@
         "year": 2024,
         "tournament": "Liga Himmelreich",
         "matchNo": 17,
-        "round": "Vorrunde",
+        "round": "Gruppenspiel",
         "player": "Diet",
         "opponent": "Andy Fr.",
         "goalsFor": 2,
@@ -805,7 +805,7 @@
         "year": 2024,
         "tournament": "Liga Himmelreich",
         "matchNo": 18,
-        "round": "Vorrunde",
+        "round": "Gruppenspiel",
         "player": "Max Powers",
         "opponent": "Alex",
         "goalsFor": 6,
@@ -819,7 +819,7 @@
         "year": 2024,
         "tournament": "Liga Himmelreich",
         "matchNo": 19,
-        "round": "Vorrunde",
+        "round": "Gruppenspiel",
         "player": "Saebi",
         "opponent": "Phil",
         "goalsFor": 4,
@@ -833,7 +833,7 @@
         "year": 2024,
         "tournament": "Liga Himmelreich",
         "matchNo": 20,
-        "round": "Vorrunde",
+        "round": "Gruppenspiel",
         "player": "Jonas",
         "opponent": "Andy Fr.",
         "goalsFor": 3,
@@ -847,7 +847,7 @@
         "year": 2024,
         "tournament": "Liga Himmelreich",
         "matchNo": 21,
-        "round": "Vorrunde",
+        "round": "Gruppenspiel",
         "player": "Stephan",
         "opponent": "Jakob",
         "goalsFor": 5,
@@ -861,7 +861,7 @@
         "year": 2024,
         "tournament": "Liga Himmelreich",
         "matchNo": 22,
-        "round": "Vorrunde",
+        "round": "Gruppenspiel",
         "player": "Luca",
         "opponent": "Andi Fischer",
         "goalsFor": 3,
@@ -875,7 +875,7 @@
         "year": 2024,
         "tournament": "Liga Himmelreich",
         "matchNo": 23,
-        "round": "Vorrunde",
+        "round": "Gruppenspiel",
         "player": "Saebi",
         "opponent": "Bensteiger",
         "goalsFor": 5,
@@ -889,7 +889,7 @@
         "year": 2024,
         "tournament": "Liga Himmelreich",
         "matchNo": 24,
-        "round": "Vorrunde",
+        "round": "Gruppenspiel",
         "player": "Max Powers",
         "opponent": "Andi Fischer",
         "goalsFor": 9,
@@ -903,7 +903,7 @@
         "year": 2024,
         "tournament": "Liga Himmelreich",
         "matchNo": 25,
-        "round": "Vorrunde",
+        "round": "Gruppenspiel",
         "player": "Luca",
         "opponent": "Alex",
         "goalsFor": 2,
@@ -917,7 +917,7 @@
         "year": 2024,
         "tournament": "Liga Himmelreich",
         "matchNo": 26,
-        "round": "Vorrunde",
+        "round": "Gruppenspiel",
         "player": "Yps",
         "opponent": "Phil",
         "goalsFor": 1,
@@ -931,7 +931,7 @@
         "year": 2024,
         "tournament": "Liga Himmelreich",
         "matchNo": 27,
-        "round": "Vorrunde",
+        "round": "Gruppenspiel",
         "player": "Stephan",
         "opponent": "Diet",
         "goalsFor": 5,
@@ -945,7 +945,7 @@
         "year": 2024,
         "tournament": "Liga Himmelreich",
         "matchNo": 28,
-        "round": "Vorrunde",
+        "round": "Gruppenspiel",
         "player": "Jakob",
         "opponent": "Andy Fr.",
         "goalsFor": 3,
@@ -5991,7 +5991,7 @@
               "year": 2024,
               "tournament": "Liga Himmelreich",
               "matchNo": 17,
-              "round": "Vorrunde",
+              "round": "Gruppenspiel",
               "player": "Diet",
               "opponent": "Andy Fr.",
               "goalsFor": 2,
@@ -6801,7 +6801,7 @@
               "year": 2024,
               "tournament": "Zufallspokal",
               "matchNo": 22,
-              "round": "Lucky Loser",
+              "round": "KO-Spiel",
               "player": "Yannik",
               "opponent": "Max Powers",
               "goalsFor": 0,
@@ -7170,7 +7170,7 @@
               "year": 2024,
               "tournament": "Liga Himmelreich",
               "matchNo": 15,
-              "round": "Vorrunde",
+              "round": "Gruppenspiel",
               "player": "Robert",
               "opponent": "Maxi",
               "goalsFor": 6,
@@ -7536,7 +7536,7 @@
                 "year": 2024,
                 "tournament": "Zufallspokal",
                 "matchNo": 23,
-                "round": "Lucky Loser",
+                "round": "KO-Spiel",
                 "player": "Max Powers",
                 "opponent": "Bensteiger",
                 "goalsFor": 3,
@@ -7583,7 +7583,7 @@
               "year": 2024,
               "tournament": "Liga Himmelreich",
               "matchNo": 24,
-              "round": "Vorrunde",
+              "round": "Gruppenspiel",
               "player": "Max Powers",
               "opponent": "Andi Fischer",
               "goalsFor": 9,
@@ -7625,7 +7625,7 @@
               "year": 2024,
               "tournament": "Zufallspokal",
               "matchNo": 18,
-              "round": "Lucky Loser",
+              "round": "KO-Spiel",
               "player": "Max Powers",
               "opponent": "Stephan",
               "goalsFor": 8,
@@ -7982,7 +7982,7 @@
               "year": 2024,
               "tournament": "Liga Himmelreich",
               "matchNo": 28,
-              "round": "Vorrunde",
+              "round": "Gruppenspiel",
               "player": "Andy Fr.",
               "opponent": "Jakob",
               "goalsFor": 9,
@@ -7996,7 +7996,7 @@
               "year": 2024,
               "tournament": "Liga Himmelreich",
               "matchNo": 17,
-              "round": "Vorrunde",
+              "round": "Gruppenspiel",
               "player": "Andy Fr.",
               "opponent": "Diet",
               "goalsFor": 8,
@@ -8112,7 +8112,7 @@
               "year": 2024,
               "tournament": "Liga Himmelreich",
               "matchNo": 28,
-              "round": "Vorrunde",
+              "round": "Gruppenspiel",
               "player": "Andy Fr.",
               "opponent": "Jakob",
               "goalsFor": 9,
@@ -8140,7 +8140,7 @@
               "year": 2024,
               "tournament": "Liga Himmelreich",
               "matchNo": 17,
-              "round": "Vorrunde",
+              "round": "Gruppenspiel",
               "player": "Andy Fr.",
               "opponent": "Diet",
               "goalsFor": 8,
@@ -8344,10 +8344,10 @@
             ],
             "longestLossMatches": [
               {
-                "id": "S-2024-Zufallspokal-24",
+                "id": "S-2024-Zufallspokal-25",
                 "year": 2024,
                 "tournament": "Zufallspokal",
-                "matchNo": 24,
+                "matchNo": 25,
                 "round": "KO-Spiel",
                 "player": "Phil",
                 "opponent": "Saebi",
@@ -8358,11 +8358,11 @@
                 "result": "L"
               },
               {
-                "id": "S-2024-Zufallspokal-26",
+                "id": "S-2024-Zufallspokal-27",
                 "year": 2024,
                 "tournament": "Zufallspokal",
-                "matchNo": 26,
-                "round": "Lucky Loser",
+                "matchNo": 27,
+                "round": "KO-Spiel",
                 "player": "Phil",
                 "opponent": "Bensteiger",
                 "goalsFor": 3,
@@ -8477,10 +8477,10 @@
               "result": "L"
             },
             {
-              "id": "S-2024-Zufallspokal-24",
+              "id": "S-2024-Zufallspokal-25",
               "year": 2024,
               "tournament": "Zufallspokal",
-              "matchNo": 24,
+              "matchNo": 25,
               "round": "KO-Spiel",
               "player": "Phil",
               "opponent": "Saebi",
@@ -8491,11 +8491,11 @@
               "result": "L"
             },
             {
-              "id": "S-2024-Zufallspokal-26",
+              "id": "S-2024-Zufallspokal-27",
               "year": 2024,
               "tournament": "Zufallspokal",
-              "matchNo": 26,
-              "round": "Lucky Loser",
+              "matchNo": 27,
+              "round": "KO-Spiel",
               "player": "Phil",
               "opponent": "Bensteiger",
               "goalsFor": 3,
@@ -8677,7 +8677,7 @@
                 "year": 2024,
                 "tournament": "Liga Himmelreich",
                 "matchNo": 3,
-                "round": "Vorrunde",
+                "round": "Gruppenspiel",
                 "player": "Kolja",
                 "opponent": "Robert",
                 "goalsFor": 0,
@@ -8691,7 +8691,7 @@
                 "year": 2024,
                 "tournament": "Liga Himmelreich",
                 "matchNo": 9,
-                "round": "Vorrunde",
+                "round": "Gruppenspiel",
                 "player": "Kolja",
                 "opponent": "Maxi",
                 "goalsFor": 1,
@@ -8705,7 +8705,7 @@
                 "year": 2024,
                 "tournament": "Liga Himmelreich",
                 "matchNo": 14,
-                "round": "Vorrunde",
+                "round": "Gruppenspiel",
                 "player": "Kolja",
                 "opponent": "Yannik",
                 "goalsFor": 1,
@@ -8838,7 +8838,7 @@
               "year": 2024,
               "tournament": "Liga Himmelreich",
               "matchNo": 14,
-              "round": "Vorrunde",
+              "round": "Gruppenspiel",
               "player": "Kolja",
               "opponent": "Yannik",
               "goalsFor": 1,
@@ -9062,7 +9062,7 @@
                 "year": 2024,
                 "tournament": "Zufallspokal",
                 "matchNo": 15,
-                "round": "Lucky Loser",
+                "round": "KO-Spiel",
                 "player": "Jonas",
                 "opponent": "Robert",
                 "goalsFor": 2,
@@ -9123,7 +9123,7 @@
               "year": 2024,
               "tournament": "Liga Himmelreich",
               "matchNo": 16,
-              "round": "Vorrunde",
+              "round": "Gruppenspiel",
               "player": "Jonas",
               "opponent": "Jakob",
               "goalsFor": 8,
@@ -9375,7 +9375,7 @@
                 "year": 2024,
                 "tournament": "Liga Himmelreich",
                 "matchNo": 7,
-                "round": "Vorrunde",
+                "round": "Gruppenspiel",
                 "player": "Yps",
                 "opponent": "Saebi",
                 "goalsFor": 3,
@@ -9389,7 +9389,7 @@
                 "year": 2024,
                 "tournament": "Liga Himmelreich",
                 "matchNo": 13,
-                "round": "Vorrunde",
+                "round": "Gruppenspiel",
                 "player": "Yps",
                 "opponent": "Bensteiger",
                 "goalsFor": 2,
@@ -9419,7 +9419,7 @@
                 "year": 2024,
                 "tournament": "Zufallspokal",
                 "matchNo": 14,
-                "round": "Lucky Loser",
+                "round": "KO-Spiel",
                 "player": "Yps",
                 "opponent": "Maxi",
                 "goalsFor": 0,
@@ -9480,7 +9480,7 @@
               "year": 2024,
               "tournament": "Liga Himmelreich",
               "matchNo": 7,
-              "round": "Vorrunde",
+              "round": "Gruppenspiel",
               "player": "Yps",
               "opponent": "Saebi",
               "goalsFor": 3,
@@ -9580,7 +9580,7 @@
               "year": 2024,
               "tournament": "Zufallspokal",
               "matchNo": 14,
-              "round": "Lucky Loser",
+              "round": "KO-Spiel",
               "player": "Yps",
               "opponent": "Maxi",
               "goalsFor": 0,
@@ -9652,7 +9652,7 @@
               "year": 2024,
               "tournament": "Liga Himmelreich",
               "matchNo": 7,
-              "round": "Vorrunde",
+              "round": "Gruppenspiel",
               "player": "Yps",
               "opponent": "Saebi",
               "goalsFor": 3,
@@ -9704,7 +9704,7 @@
                 "year": 2024,
                 "tournament": "Zufallspokal",
                 "matchNo": 14,
-                "round": "Lucky Loser",
+                "round": "KO-Spiel",
                 "player": "Maxi",
                 "opponent": "Yps",
                 "goalsFor": 3,
@@ -9851,7 +9851,7 @@
               "year": 2024,
               "tournament": "Zufallspokal",
               "matchNo": 14,
-              "round": "Lucky Loser",
+              "round": "KO-Spiel",
               "player": "Maxi",
               "opponent": "Yps",
               "goalsFor": 3,
@@ -9965,7 +9965,7 @@
               "year": 2024,
               "tournament": "Zufallspokal",
               "matchNo": 17,
-              "round": "Lucky Loser",
+              "round": "KO-Spiel",
               "player": "Maxi",
               "opponent": "Yannik",
               "goalsFor": 0,
@@ -10360,11 +10360,11 @@
               "result": "L"
             },
             {
-              "id": "S-2024-Zufallspokal-27",
+              "id": "S-2024-Zufallspokal-28",
               "year": 2024,
               "tournament": "Zufallspokal",
-              "matchNo": 27,
-              "round": "Finale",
+              "matchNo": 28,
+              "round": "KO-Spiel",
               "player": "Saebi",
               "opponent": "Bensteiger",
               "goalsFor": 1,
@@ -10616,7 +10616,7 @@
                 "year": 2024,
                 "tournament": "Liga Himmelreich",
                 "matchNo": 1,
-                "round": "Vorrunde",
+                "round": "Gruppenspiel",
                 "player": "Bensteiger",
                 "opponent": "Phil",
                 "goalsFor": 3,
@@ -10630,7 +10630,7 @@
                 "year": 2024,
                 "tournament": "Liga Himmelreich",
                 "matchNo": 13,
-                "round": "Vorrunde",
+                "round": "Gruppenspiel",
                 "player": "Bensteiger",
                 "opponent": "Yps",
                 "goalsFor": 1,
@@ -10644,7 +10644,7 @@
                 "year": 2024,
                 "tournament": "Liga Himmelreich",
                 "matchNo": 23,
-                "round": "Vorrunde",
+                "round": "Gruppenspiel",
                 "player": "Bensteiger",
                 "opponent": "Saebi",
                 "goalsFor": 3,
@@ -10791,7 +10791,7 @@
               "year": 2024,
               "tournament": "Liga Himmelreich",
               "matchNo": 23,
-              "round": "Vorrunde",
+              "round": "Gruppenspiel",
               "player": "Bensteiger",
               "opponent": "Saebi",
               "goalsFor": 3,
@@ -10915,7 +10915,7 @@
                 "year": 2024,
                 "tournament": "Liga Himmelreich",
                 "matchNo": 21,
-                "round": "Vorrunde",
+                "round": "Gruppenspiel",
                 "player": "Stephan",
                 "opponent": "Jakob",
                 "goalsFor": 5,
@@ -10929,7 +10929,7 @@
                 "year": 2024,
                 "tournament": "Liga Himmelreich",
                 "matchNo": 27,
-                "round": "Vorrunde",
+                "round": "Gruppenspiel",
                 "player": "Stephan",
                 "opponent": "Diet",
                 "goalsFor": 5,
@@ -11062,7 +11062,7 @@
               "year": 2024,
               "tournament": "Liga Himmelreich",
               "matchNo": 27,
-              "round": "Vorrunde",
+              "round": "Gruppenspiel",
               "player": "Stephan",
               "opponent": "Diet",
               "goalsFor": 5,
@@ -11090,7 +11090,7 @@
               "year": 2024,
               "tournament": "Liga Himmelreich",
               "matchNo": 21,
-              "round": "Vorrunde",
+              "round": "Gruppenspiel",
               "player": "Stephan",
               "opponent": "Jakob",
               "goalsFor": 5,
@@ -11120,7 +11120,7 @@
               "year": 2024,
               "tournament": "Zufallspokal",
               "matchNo": 18,
-              "round": "Lucky Loser",
+              "round": "KO-Spiel",
               "player": "Stephan",
               "opponent": "Max Powers",
               "goalsFor": 1,
@@ -11316,7 +11316,7 @@
                 "year": 2024,
                 "tournament": "Liga Himmelreich",
                 "matchNo": 16,
-                "round": "Vorrunde",
+                "round": "Gruppenspiel",
                 "player": "Jakob",
                 "opponent": "Jonas",
                 "goalsFor": 3,
@@ -11330,7 +11330,7 @@
                 "year": 2024,
                 "tournament": "Liga Himmelreich",
                 "matchNo": 21,
-                "round": "Vorrunde",
+                "round": "Gruppenspiel",
                 "player": "Jakob",
                 "opponent": "Stephan",
                 "goalsFor": 2,
@@ -11344,7 +11344,7 @@
                 "year": 2024,
                 "tournament": "Liga Himmelreich",
                 "matchNo": 28,
-                "round": "Vorrunde",
+                "round": "Gruppenspiel",
                 "player": "Jakob",
                 "opponent": "Andy Fr.",
                 "goalsFor": 3,
@@ -11519,7 +11519,7 @@
               "year": 2024,
               "tournament": "Liga Himmelreich",
               "matchNo": 28,
-              "round": "Vorrunde",
+              "round": "Gruppenspiel",
               "player": "Jakob",
               "opponent": "Andy Fr.",
               "goalsFor": 3,
@@ -11535,7 +11535,7 @@
               "year": 2024,
               "tournament": "Liga Himmelreich",
               "matchNo": 28,
-              "round": "Vorrunde",
+              "round": "Gruppenspiel",
               "player": "Jakob",
               "opponent": "Andy Fr.",
               "goalsFor": 3,
@@ -11549,7 +11549,7 @@
               "year": 2024,
               "tournament": "Liga Himmelreich",
               "matchNo": 16,
-              "round": "Vorrunde",
+              "round": "Gruppenspiel",
               "player": "Jakob",
               "opponent": "Jonas",
               "goalsFor": 3,
@@ -11643,7 +11643,7 @@
                 "year": 2024,
                 "tournament": "Liga Himmelreich",
                 "matchNo": 12,
-                "round": "Vorrunde",
+                "round": "Gruppenspiel",
                 "player": "Andi Fischer",
                 "opponent": "Alex",
                 "goalsFor": 3,
@@ -11806,7 +11806,7 @@
               "year": 2024,
               "tournament": "Liga Himmelreich",
               "matchNo": 24,
-              "round": "Vorrunde",
+              "round": "Gruppenspiel",
               "player": "Andi Fischer",
               "opponent": "Max Powers",
               "goalsFor": 0,
@@ -11972,7 +11972,7 @@
                 "year": 2024,
                 "tournament": "Liga Himmelreich",
                 "matchNo": 25,
-                "round": "Vorrunde",
+                "round": "Gruppenspiel",
                 "player": "Alex",
                 "opponent": "Luca",
                 "goalsFor": 5,
@@ -12077,7 +12077,7 @@
               "year": 2024,
               "tournament": "Liga Himmelreich",
               "matchNo": 25,
-              "round": "Vorrunde",
+              "round": "Gruppenspiel",
               "player": "Alex",
               "opponent": "Luca",
               "goalsFor": 5,
@@ -12121,7 +12121,7 @@
               "year": 2024,
               "tournament": "Liga Himmelreich",
               "matchNo": 18,
-              "round": "Vorrunde",
+              "round": "Gruppenspiel",
               "player": "Alex",
               "opponent": "Max Powers",
               "goalsFor": 0,
@@ -12193,7 +12193,7 @@
               "year": 2024,
               "tournament": "Liga Himmelreich",
               "matchNo": 25,
-              "round": "Vorrunde",
+              "round": "Gruppenspiel",
               "player": "Alex",
               "opponent": "Luca",
               "goalsFor": 5,
@@ -12221,7 +12221,7 @@
               "year": 2024,
               "tournament": "Liga Himmelreich",
               "matchNo": 18,
-              "round": "Vorrunde",
+              "round": "Gruppenspiel",
               "player": "Alex",
               "opponent": "Max Powers",
               "goalsFor": 0,
@@ -12235,7 +12235,7 @@
               "year": 2024,
               "tournament": "Liga Himmelreich",
               "matchNo": 12,
-              "round": "Vorrunde",
+              "round": "Gruppenspiel",
               "player": "Alex",
               "opponent": "Andi Fischer",
               "goalsFor": 2,
@@ -61384,18 +61384,6 @@
           "winRate": 0.0,
           "pointsPerGame": 0.0
         },
-        "Bensteiger": {
-          "matches": 4,
-          "wins": 0,
-          "draws": 0,
-          "losses": 4,
-          "points": 0,
-          "goals": 4,
-          "against": 18,
-          "goalDifference": -14,
-          "winRate": 0.0,
-          "pointsPerGame": 0.0
-        },
         "Andy Fr.": {
           "matches": 2,
           "wins": 1,
@@ -61407,6 +61395,18 @@
           "goalDifference": 1,
           "winRate": 50.0,
           "pointsPerGame": 1.5
+        },
+        "Bensteiger": {
+          "matches": 4,
+          "wins": 0,
+          "draws": 0,
+          "losses": 4,
+          "points": 0,
+          "goals": 4,
+          "against": 18,
+          "goalDifference": -14,
+          "winRate": 0.0,
+          "pointsPerGame": 0.0
         },
         "Robert": {
           "matches": 5,
@@ -78147,6 +78147,641 @@
       ]
     }
   },
+  "tournamentTitles": {
+    "spieler_turniersiege": {
+      "Bensteiger": [
+        {
+          "turnier": "Zufallspokal 2018#1",
+          "typ": "Zufallspokal",
+          "jahr": 2018
+        },
+        {
+          "turnier": "Zufallspokal 2022",
+          "typ": "Zufallspokal",
+          "jahr": 2022
+        },
+        {
+          "turnier": "Zufallspokal  2024",
+          "typ": "Zufallspokal",
+          "jahr": 2024
+        },
+        {
+          "turnier": "Zufallspokal  2026",
+          "typ": "Zufallspokal",
+          "jahr": 2026
+        },
+        {
+          "turnier": "Süßes-Eck-Cup  2024",
+          "typ": "Süßes-Eck-Cup",
+          "jahr": 2024
+        },
+        {
+          "turnier": "Liga 2015#1",
+          "typ": "Liga",
+          "jahr": 2015
+        },
+        {
+          "turnier": "Liga 2016",
+          "typ": "2. Liga",
+          "jahr": 2016
+        },
+        {
+          "turnier": "Liga 2024",
+          "typ": "2. Liga",
+          "jahr": 2024
+        },
+        {
+          "turnier": "Doppel 2015#1",
+          "typ": "Doppel",
+          "jahr": 2015
+        },
+        {
+          "turnier": "Doppel 2015#2",
+          "typ": "Doppel",
+          "jahr": 2015
+        },
+        {
+          "turnier": "Doppel 2016",
+          "typ": "Doppel",
+          "jahr": 2016
+        },
+        {
+          "turnier": "Doppel 2017#2",
+          "typ": "Doppel",
+          "jahr": 2017
+        },
+        {
+          "turnier": "Doppel 2018#1",
+          "typ": "Doppel",
+          "jahr": 2018
+        },
+        {
+          "turnier": "Doppel 2019#1",
+          "typ": "Doppel",
+          "jahr": 2019
+        },
+        {
+          "turnier": "Doppel 2019#2",
+          "typ": "Doppel",
+          "jahr": 2019
+        },
+        {
+          "turnier": "Doppel 2020#1",
+          "typ": "Doppel",
+          "jahr": 2020
+        },
+        {
+          "turnier": "Doppel Stuttgart 2026",
+          "typ": "Doppel",
+          "jahr": 2026
+        }
+      ],
+      "Phil": [
+        {
+          "turnier": "Zufallspokal 2018#2",
+          "typ": "Zufallspokal",
+          "jahr": 2018
+        },
+        {
+          "turnier": "Zufallspokal 2019#1",
+          "typ": "Zufallspokal",
+          "jahr": 2019
+        },
+        {
+          "turnier": "Zufallspokal 2021",
+          "typ": "Zufallspokal",
+          "jahr": 2021
+        },
+        {
+          "turnier": "Liga 2017#2",
+          "typ": "Liga",
+          "jahr": 2017
+        },
+        {
+          "turnier": "Liga 2019#1",
+          "typ": "Liga",
+          "jahr": 2019
+        },
+        {
+          "turnier": "Liga 2019#2",
+          "typ": "Liga",
+          "jahr": 2019
+        },
+        {
+          "turnier": "Liga 2021#3",
+          "typ": "Liga",
+          "jahr": 2021
+        },
+        {
+          "turnier": "Liga 2023",
+          "typ": "Liga",
+          "jahr": 2023
+        },
+        {
+          "turnier": "Liga 2024",
+          "typ": "Liga",
+          "jahr": 2024
+        },
+        {
+          "turnier": "Doppel 2018#2",
+          "typ": "Doppel",
+          "jahr": 2018
+        },
+        {
+          "turnier": "Doppel Himmelreich 2024",
+          "typ": "Doppel",
+          "jahr": 2024
+        }
+      ],
+      "Alex": [
+        {
+          "turnier": "Zufallspokal 2019#2",
+          "typ": "Zufallspokal",
+          "jahr": 2019
+        },
+        {
+          "turnier": "Liga 2017#1",
+          "typ": "Liga",
+          "jahr": 2017
+        },
+        {
+          "turnier": "Doppel 2021",
+          "typ": "Doppel",
+          "jahr": 2021
+        }
+      ],
+      "Micha": [
+        {
+          "turnier": "Zufallspokal 2020",
+          "typ": "Zufallspokal",
+          "jahr": 2020
+        },
+        {
+          "turnier": "Liga 2019#1",
+          "typ": "2. Liga",
+          "jahr": 2019
+        }
+      ],
+      "Max Powers": [
+        {
+          "turnier": "Zufallspokal 2023",
+          "typ": "Zufallspokal",
+          "jahr": 2023
+        },
+        {
+          "turnier": "Liga 2018#2",
+          "typ": "Liga",
+          "jahr": 2018
+        },
+        {
+          "turnier": "Liga 2022",
+          "typ": "2. Liga",
+          "jahr": 2022
+        },
+        {
+          "turnier": "Doppel 2015#1",
+          "typ": "Doppel",
+          "jahr": 2015
+        },
+        {
+          "turnier": "Doppel 2015#2",
+          "typ": "Doppel",
+          "jahr": 2015
+        },
+        {
+          "turnier": "Doppel 2016",
+          "typ": "Doppel",
+          "jahr": 2016
+        },
+        {
+          "turnier": "Doppel 2018#1",
+          "typ": "Doppel",
+          "jahr": 2018
+        },
+        {
+          "turnier": "Doppel 2019#1",
+          "typ": "Doppel",
+          "jahr": 2019
+        },
+        {
+          "turnier": "Doppel 2019#2",
+          "typ": "Doppel",
+          "jahr": 2019
+        },
+        {
+          "turnier": "Doppel 2020#1",
+          "typ": "Doppel",
+          "jahr": 2020
+        },
+        {
+          "turnier": "Doppel Stuttgart 2026",
+          "typ": "Doppel",
+          "jahr": 2026
+        }
+      ],
+      "Yannik": [
+        {
+          "turnier": "Zufallspokal  2025",
+          "typ": "Zufallspokal",
+          "jahr": 2025
+        },
+        {
+          "turnier": "Süßes-Eck-Cup  2024",
+          "typ": "Süßes-Eck-Cup",
+          "jahr": 2024
+        },
+        {
+          "turnier": "Süßes-Eck-Cup  2025",
+          "typ": "Süßes-Eck-Cup",
+          "jahr": 2025
+        },
+        {
+          "turnier": "Liga 2015#2",
+          "typ": "Liga",
+          "jahr": 2015
+        },
+        {
+          "turnier": "Liga 2016",
+          "typ": "Liga",
+          "jahr": 2016
+        },
+        {
+          "turnier": "Liga 2017#1",
+          "typ": "2. Liga",
+          "jahr": 2017
+        },
+        {
+          "turnier": "Liga 2020#2",
+          "typ": "Liga",
+          "jahr": 2020
+        },
+        {
+          "turnier": "Liga 2020#3",
+          "typ": "Liga",
+          "jahr": 2020
+        },
+        {
+          "turnier": "Liga 2021#1",
+          "typ": "Liga",
+          "jahr": 2021
+        },
+        {
+          "turnier": "Liga 2022",
+          "typ": "Liga",
+          "jahr": 2022
+        },
+        {
+          "turnier": "Liga 2023",
+          "typ": "2. Liga",
+          "jahr": 2023
+        },
+        {
+          "turnier": "Liga Himmelreich 2025",
+          "typ": "Liga",
+          "jahr": 2025
+        },
+        {
+          "turnier": "Liga Stuttgart 2026",
+          "typ": "Liga",
+          "jahr": 2026
+        },
+        {
+          "turnier": "Doppel 2017#2",
+          "typ": "Doppel",
+          "jahr": 2017
+        },
+        {
+          "turnier": "Doppel 2022",
+          "typ": "Doppel",
+          "jahr": 2022
+        },
+        {
+          "turnier": "Doppel 2023",
+          "typ": "Doppel",
+          "jahr": 2023
+        },
+        {
+          "turnier": "Doppel Himmelreich 2026",
+          "typ": "Doppel",
+          "jahr": 2026
+        }
+      ],
+      "Saebi": [
+        {
+          "turnier": "Süßes-Eck-Cup  2024",
+          "typ": "Süßes-Eck-Cup",
+          "jahr": 2024
+        },
+        {
+          "turnier": "Süßes-Eck-Cup  2025",
+          "typ": "Süßes-Eck-Cup",
+          "jahr": 2025
+        },
+        {
+          "turnier": "Liga Stuttgart 2025",
+          "typ": "Liga",
+          "jahr": 2025
+        },
+        {
+          "turnier": "Doppel Stuttgart 2025",
+          "typ": "Doppel",
+          "jahr": 2025
+        }
+      ],
+      "Diet": [
+        {
+          "turnier": "Süßes-Eck-Cup  2024",
+          "typ": "Süßes-Eck-Cup",
+          "jahr": 2024
+        },
+        {
+          "turnier": "Süßes-Eck-Cup  2025",
+          "typ": "Süßes-Eck-Cup",
+          "jahr": 2025
+        },
+        {
+          "turnier": "Doppel Stuttgart 2025",
+          "typ": "Doppel",
+          "jahr": 2025
+        }
+      ],
+      "Simon": [
+        {
+          "turnier": "Süßes-Eck-Cup  2025",
+          "typ": "Süßes-Eck-Cup",
+          "jahr": 2025
+        },
+        {
+          "turnier": "Liga 2023",
+          "typ": "3. Liga",
+          "jahr": 2023
+        },
+        {
+          "turnier": "Liga Himmelreich 2025",
+          "typ": "3. Liga",
+          "jahr": 2025
+        },
+        {
+          "turnier": "Liga Stuttgart 2026",
+          "typ": "2. Liga",
+          "jahr": 2026
+        }
+      ],
+      "Felix Bla": [
+        {
+          "turnier": "Süßes-Eck-Cup  2026",
+          "typ": "Süßes-Eck-Cup",
+          "jahr": 2026
+        },
+        {
+          "turnier": "Liga Himmelreich 2026",
+          "typ": "Liga",
+          "jahr": 2026
+        }
+      ],
+      "Felix Brü": [
+        {
+          "turnier": "Süßes-Eck-Cup  2026",
+          "typ": "Süßes-Eck-Cup",
+          "jahr": 2026
+        }
+      ],
+      "Luca": [
+        {
+          "turnier": "Süßes-Eck-Cup  2026",
+          "typ": "Süßes-Eck-Cup",
+          "jahr": 2026
+        },
+        {
+          "turnier": "Liga 2021#1",
+          "typ": "2. Liga",
+          "jahr": 2021
+        }
+      ],
+      "Christoph": [
+        {
+          "turnier": "Süßes-Eck-Cup  2026",
+          "typ": "Süßes-Eck-Cup",
+          "jahr": 2026
+        },
+        {
+          "turnier": "Liga Himmelreich 2026",
+          "typ": "3. Liga",
+          "jahr": 2026
+        }
+      ],
+      "Maxi": [
+        {
+          "turnier": "Liga 2015#2",
+          "typ": "2. Liga",
+          "jahr": 2015
+        }
+      ],
+      "Andy Fr.": [
+        {
+          "turnier": "Liga 2018#1",
+          "typ": "2. Liga",
+          "jahr": 2018
+        },
+        {
+          "turnier": "Liga 2021#2",
+          "typ": "Liga",
+          "jahr": 2021
+        }
+      ],
+      "Jonas": [
+        {
+          "turnier": "Liga 2019#2",
+          "typ": "2. Liga",
+          "jahr": 2019
+        },
+        {
+          "turnier": "Liga Himmelreich 2025",
+          "typ": "2. Liga",
+          "jahr": 2025
+        },
+        {
+          "turnier": "Doppel 2022",
+          "typ": "Doppel",
+          "jahr": 2022
+        },
+        {
+          "turnier": "Doppel 2023",
+          "typ": "Doppel",
+          "jahr": 2023
+        },
+        {
+          "turnier": "Doppel Himmelreich 2026",
+          "typ": "Doppel",
+          "jahr": 2026
+        }
+      ],
+      "Kolja": [
+        {
+          "turnier": "Liga 2024",
+          "typ": "3. Liga",
+          "jahr": 2024
+        }
+      ],
+      "Robert": [
+        {
+          "turnier": "Liga Himmelreich 2026",
+          "typ": "2. Liga",
+          "jahr": 2026
+        },
+        {
+          "turnier": "Doppel Himmelreich 2025",
+          "typ": "Doppel",
+          "jahr": 2025
+        }
+      ],
+      "Yps": [
+        {
+          "turnier": "Doppel 2018#2",
+          "typ": "Doppel",
+          "jahr": 2018
+        },
+        {
+          "turnier": "Doppel Himmelreich 2024",
+          "typ": "Doppel",
+          "jahr": 2024
+        }
+      ],
+      "Stephan": [
+        {
+          "turnier": "Doppel Himmelreich 2025",
+          "typ": "Doppel",
+          "jahr": 2025
+        }
+      ]
+    },
+    "doppelteam_turniersiege": {
+      "Lupfer FC": [
+        {
+          "turnier": "Doppel 2015#1",
+          "jahr": 2015
+        },
+        {
+          "turnier": "Doppel 2015#2",
+          "jahr": 2015
+        },
+        {
+          "turnier": "Doppel 2016",
+          "jahr": 2016
+        },
+        {
+          "turnier": "Doppel 2018#1",
+          "jahr": 2018
+        },
+        {
+          "turnier": "Doppel 2019#1",
+          "jahr": 2019
+        },
+        {
+          "turnier": "Doppel 2019#2",
+          "jahr": 2019
+        },
+        {
+          "turnier": "Doppel 2020#1",
+          "jahr": 2020
+        },
+        {
+          "turnier": "Doppel Stuttgart 2026",
+          "jahr": 2026
+        }
+      ],
+      "RB Bodalos": [
+        {
+          "turnier": "Doppel 2018#2",
+          "jahr": 2018
+        },
+        {
+          "turnier": "Doppel Himmelreich 2024",
+          "jahr": 2024
+        }
+      ],
+      "SC Habsburger": [
+        {
+          "turnier": "Doppel 2022",
+          "jahr": 2022
+        },
+        {
+          "turnier": "Doppel 2023",
+          "jahr": 2023
+        },
+        {
+          "turnier": "Doppel Himmelreich 2026",
+          "jahr": 2026
+        }
+      ],
+      "Sportfreunde Ulm": [
+        {
+          "turnier": "Doppel Himmelreich 2025",
+          "jahr": 2025
+        }
+      ],
+      "VfB": [
+        {
+          "turnier": "Doppel Stuttgart 2025",
+          "jahr": 2025
+        }
+      ]
+    },
+    "rekordsieger": {
+      "Zufallspokal": [
+        {
+          "name": "Bensteiger",
+          "titles": 4
+        }
+      ],
+      "Süßes-Eck-Cup": [
+        {
+          "name": "Diet",
+          "titles": 2
+        },
+        {
+          "name": "Saebi",
+          "titles": 2
+        },
+        {
+          "name": "Yannik",
+          "titles": 2
+        }
+      ],
+      "Liga": [
+        {
+          "name": "Yannik",
+          "titles": 8
+        }
+      ],
+      "2. Liga": [
+        {
+          "name": "Bensteiger",
+          "titles": 2
+        },
+        {
+          "name": "Jonas",
+          "titles": 2
+        },
+        {
+          "name": "Yannik",
+          "titles": 2
+        }
+      ],
+      "3. Liga": [
+        {
+          "name": "Simon",
+          "titles": 2
+        }
+      ],
+      "Doppel": [
+        {
+          "name": "Lupfer FC",
+          "titles": 8
+        }
+      ]
+    }
+  },
   "records": {
     "single": {
       "highestVictory": [
@@ -78830,7 +79465,7 @@
                   "year": 2024,
                   "tournament": "Zufallspokal",
                   "matchNo": 22,
-                  "round": "Lucky Loser",
+                  "round": "KO-Spiel",
                   "player": "Yannik",
                   "opponent": "Max Powers",
                   "goalsFor": 0,
@@ -79475,7 +80110,7 @@
                   "year": 2024,
                   "tournament": "Liga Himmelreich",
                   "matchNo": 17,
-                  "round": "Vorrunde",
+                  "round": "Gruppenspiel",
                   "player": "Diet",
                   "opponent": "Andy Fr.",
                   "goalsFor": 2,
